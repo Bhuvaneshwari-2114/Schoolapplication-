@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAdmin Dashboard - Learning Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=person" />
+    <link rel="stylesheet" href="superadmin-dashboard.css">
+</head>
+
+<body>
+    <!-- ==================== SUPERADMIN DASHBOARD ==================== -->
+    <div class="superadmin-app-container" id="superAdminAppContainer">
+        <!-- SuperAdmin Sidebar -->
+        <aside class="superadmin-sidebar" id="superAdminSidebar">
+            <div class="superadmin-sidebar-header">
+                <img src="image/logo.png" alt="Logo">
+                <div class="superadmin-brand">
+                    <h3>SuperAdmin</h3>
+                    <p>Control Panel</p>
+                </div>
+            </div>
+            
+            <nav class="superadmin-sidebar-nav">
+                <button class="superadmin-nav-item active" data-page="dashboard">
+                    <span class="material-icons">dashboard</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <!-- ACADEMICS Section -->
+                <div class="superadmin-nav-section">
+                    <button class="superadmin-nav-section-header" data-section="academics">
+                        <span class="section-title">ACADEMICS</span>
+                        <span class="material-icons">expand_more</span>
+                    </button>
+                    <div class="superadmin-nav-section-content" id="superadmin-section-academics">
+                        <button class="superadmin-nav-item" data-page="students">
+                            <span class="material-symbols-outlined">person</span>
+                            <span>Students</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="staff">
+                            <span class="material-icons">groups</span>
+                            <span>Staff</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="courses">
+                            <span class="material-icons">schedule</span>
+                            <span>Academic Plan</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="exams">
+                            <span class="material-icons">school</span>
+                            <span>Exam Mgmt.</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="assessment">
+                            <span class="material-icons">assessment</span>
+                            <span>Assessment</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OPERATIONS Section -->
+                <div class="superadmin-nav-section">
+                    <button class="superadmin-nav-section-header collapsed" data-section="operations">
+                        <span class="section-title">OPERATIONS</span>
+                        <span class="material-icons">expand_more</span>
+                    </button>
+                    <div class="superadmin-nav-section-content collapsed" id="superadmin-section-operations">
+                        <button class="superadmin-nav-item" data-page="assignments">
+                            <span class="material-icons">assignment</span>
+                            <span>Assignments</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="reports">
+                            <span class="material-icons">bar_chart</span>
+                            <span>Reports</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="messages">
+                            <span class="material-icons">chat</span>
+                            <span>Communication</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="calendar">
+                            <span class="material-icons">event</span>
+                            <span>Calendar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SYSTEM Section -->
+                <div class="superadmin-nav-section">
+                    <button class="superadmin-nav-section-header collapsed" data-section="system">
+                        <span class="section-title">SYSTEM</span>
+                        <span class="material-icons">expand_more</span>
+                    </button>
+                    <div class="superadmin-nav-section-content collapsed" id="superadmin-section-system">
+                        <button class="superadmin-nav-item" data-page="obe">
+                            <span class="material-icons">track_changes</span>
+                            <span>OBE</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="settings">
+                            <span class="material-icons">settings</span>
+                            <span>Settings</span>
+                        </button>
+                        <button class="superadmin-nav-item" data-page="users">
+                            <span class="material-icons">manage_accounts</span>
+                            <span>User Management</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- SuperAdmin Main Content -->
+        <div class="superadmin-main-wrapper">
+            <!-- SuperAdmin Header -->
+            <header class="superadmin-header">
+                <div class="superadmin-header-left">
+                    <button class="superadmin-menu-toggle" id="superAdminMenuToggle">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="superadmin-search-box">
+                        <span class="material-icons">search</span>
+                        <input type="text" placeholder="Search SuperAdmin...">
+                    </div>
+                </div>
+                <div class="superadmin-header-right">
+                    <button class="superadmin-btn-primary" onclick="openSuperAdminClassAllocationModal()">
+                        <span class="material-icons">class</span>
+                        Class Allocation
+                    </button>
+                    <span class="material-icons superadmin-icon-btn">apps</span>
+                    <span class="material-icons superadmin-icon-btn">notifications</span>
+                    <div class="superadmin-user-profile">
+                        <div class="superadmin-avatar">SA</div>
+                        <span class="superadmin-user-name">Super Admin</span>
+                        <span class="material-icons">expand_more</span>
+                    </div>
+                    <button class="superadmin-logout-btn" onclick="handleSuperAdminLogout()">
+                        <span class="material-icons">power_settings_new</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- SuperAdmin Pages Container -->
+            <main class="superadmin-content-area">
+                <!-- SuperAdmin Dashboard Page -->
+                <div class="superadmin-page active" id="superadmin-page-dashboard">
+                    <div class="superadmin-dashboard-grid">
+                        <!-- SuperAdmin Stats Cards -->
+                        <div class="superadmin-stats-grid">
+                            <div class="superadmin-stat-card">
+                                <div class="superadmin-stat-icon students">
+                                    <span class="material-icons">school</span>
+                                </div>
+                                <div class="superadmin-stat-content">
+                                    <h3>1,247</h3>
+                                    <p>Total Students</p>
+                                    <span class="superadmin-stat-change positive">+12% from last month</span>
+                                </div>
+                            </div>
+                            
+                            <div class="superadmin-stat-card">
+                                <div class="superadmin-stat-icon staff">
+                                    <span class="material-icons">groups</span>
+                                </div>
+                                <div class="superadmin-stat-content">
+                                    <h3>89</h3>
+                                    <p>Staff Members</p>
+                                    <span class="superadmin-stat-change positive">+3 new this month</span>
+                                </div>
+                            </div>
+                            
+                            <div class="superadmin-stat-card">
+                                <div class="superadmin-stat-icon courses">
+                                    <span class="material-icons">menu_book</span>
+                                </div>
+                                <div class="superadmin-stat-content">
+                                    <h3>45</h3>
+                                    <p>Active Courses</p>
+                                    <span class="superadmin-stat-change neutral">Same as last month</span>
+                                </div>
+                            </div>
+                            
+                            <div class="superadmin-stat-card">
+                                <div class="superadmin-stat-icon revenue">
+                                    <span class="material-icons">trending_up</span>
+                                </div>
+                                <div class="superadmin-stat-content">
+                                    <h3>₹12.5L</h3>
+                                    <p>Monthly Revenue</p>
+                                    <span class="superadmin-stat-change positive">+8% from last month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SuperAdmin Quick Actions -->
+                        <div class="superadmin-card">
+                            <div class="superadmin-card-header">
+                                <h3>Quick Actions</h3>
+                            </div>
+                            <div class="superadmin-quick-actions">
+                                <button class="superadmin-quick-action" onclick="openSuperAdminStudentModal()">
+                                    <span class="material-icons">person_add</span>
+                                    <span>Add Student</span>
+                                </button>
+                                <button class="superadmin-quick-action" onclick="openSuperAdminStaffModal()">
+                                    <span class="material-icons">group_add</span>
+                                    <span>Add Staff</span>
+                                </button>
+                                <button class="superadmin-quick-action" onclick="navigateToSuperAdminPage('courses')">
+                                    <span class="material-icons">add_circle</span>
+                                    <span>New Course</span>
+                                </button>
+                                <button class="superadmin-quick-action" onclick="navigateToSuperAdminPage('reports')">
+                                    <span class="material-icons">analytics</span>
+                                    <span>Generate Report</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SuperAdmin Recent Activity -->
+                        <div class="superadmin-card">
+                            <div class="superadmin-card-header">
+                                <h3>Recent Activity</h3>
+                                <button class="superadmin-view-all-btn">View All</button>
+                            </div>
+                            <div class="superadmin-activity-list">
+                                <div class="superadmin-activity-item">
+                                    <div class="superadmin-activity-icon">
+                                        <span class="material-icons">person_add</span>
+                                    </div>
+                                    <div class="superadmin-activity-content">
+                                        <p><strong>New student registered:</strong> John Doe (Class 10-A)</p>
+                                        <span class="superadmin-activity-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="superadmin-activity-item">
+                                    <div class="superadmin-activity-icon">
+                                        <span class="material-icons">assignment</span>
+                                    </div>
+                                    <div class="superadmin-activity-content">
+                                        <p><strong>Assignment created:</strong> Mathematics Worksheet</p>
+                                        <span class="superadmin-activity-time">4 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="superadmin-activity-item">
+                                    <div class="superadmin-activity-icon">
+                                        <span class="material-icons">group_add</span>
+                                    </div>
+                                    <div class="superadmin-activity-content">
+                                        <p><strong>Staff member added:</strong> Dr. Sarah Wilson</p>
+                                        <span class="superadmin-activity-time">1 day ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SuperAdmin Students Page -->
+                <div class="superadmin-page" id="superadmin-page-students">
+                    <div class="superadmin-page-header">
+                        <h2>Student Management</h2>
+                        <button class="superadmin-btn-primary" onclick="openSuperAdminStudentModal()">
+                            <span class="material-icons">add</span>
+                            Add New Student
+                        </button>
+                    </div>
+                    <div class="superadmin-filters">
+                        <div class="superadmin-search-input-wrapper">
+                            <span class="material-icons">search</span>
+                            <input type="text" placeholder="Search students by name, ID, class...">
+                        </div>
+                        <select class="superadmin-filter-select">
+                            <option>All Classes</option>
+                            <option>Class 10</option>
+                            <option>Class 9</option>
+                            <option>Class 8</option>
+                        </select>
+                        <select class="superadmin-filter-select">
+                            <option>All Subjects</option>
+                            <option>Mathematics</option>
+                            <option>Science</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                    <div class="superadmin-data-table">
+                        <div class="superadmin-table-header">
+                            <div>Student Name</div>
+                            <div>Student ID</div>
+                            <div>Class</div>
+                            <div>Contact</div>
+                            <div>Status</div>
+                            <div>Actions</div>
+                        </div>
+                        <div class="superadmin-table-row">
+                            <div class="superadmin-student-info">
+                                <div class="superadmin-avatar-sm bg-blue">JD</div>
+                                <div>
+                                    <p class="superadmin-name">John Doe</p>
+                                    <p class="superadmin-email">john.doe@school.edu</p>
+                                </div>
+                            </div>
+                            <div>STU2024001</div>
+                            <div>10-A</div>
+                            <div>+91 98765 43210</div>
+                            <div><span class="superadmin-status active">Active</span></div>
+                            <div class="superadmin-actions">
+                                <button class="superadmin-action-btn"><span class="material-icons">edit</span></button>
+                                <button class="superadmin-action-btn"><span class="material-icons">visibility</span></button>
+                                <button class="superadmin-action-btn danger"><span class="material-icons">delete</span></button>
+                            </div>
+                        </div>
+                        <!-- More student rows would go here -->
+                    </div>
+                </div>
+
+                <!-- SuperAdmin Staff Page -->
+                <div class="superadmin-page" id="superadmin-page-staff">
+                    <div class="superadmin-page-header">
+                        <h2>Staff Management</h2>
+                        <button class="superadmin-btn-primary" onclick="openSuperAdminStaffModal()">
+                            <span class="material-icons">add</span>
+                            Add New Staff
+                        </button>
+                    </div>
+                    <div class="superadmin-filters">
+                        <div class="superadmin-search-input-wrapper">
+                            <span class="material-icons">search</span>
+                            <input type="text" placeholder="Search staff by name, department...">
+                        </div>
+                        <select class="superadmin-filter-select">
+                            <option>All Departments</option>
+                            <option>Mathematics</option>
+                            <option>Science</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                    <div class="superadmin-data-table">
+                        <div class="superadmin-table-header">
+                            <div>Staff Name</div>
+                            <div>Staff ID</div>
+                            <div>Department</div>
+                            <div>Contact</div>
+                            <div>Status</div>
+                            <div>Actions</div>
+                        </div>
+                        <div class="superadmin-table-row">
+                            <div class="superadmin-student-info">
+                                <div class="superadmin-avatar-sm bg-green">SW</div>
+                                <div>
+                                    <p class="superadmin-name">Dr. Sarah Wilson</p>
+                                    <p class="superadmin-email">sarah.wilson@school.edu</p>
+                                </div>
+                            </div>
+                            <div>STF2024001</div>
+                            <div>Mathematics</div>
+                            <div>+91 98765 43211</div>
+                            <div><span class="superadmin-status active">Active</span></div>
+                            <div class="superadmin-actions">
+                                <button class="superadmin-action-btn"><span class="material-icons">edit</span></button>
+                                <button class="superadmin-action-btn"><span class="material-icons">visibility</span></button>
+                                <button class="superadmin-action-btn danger"><span class="material-icons">delete</span></button>
+                            </div>
+                        </div>
+                        <!-- More staff rows would go here -->
+                    </div>
+                </div>
+
+                <!-- Other SuperAdmin Pages would go here -->
+                <div class="superadmin-page" id="superadmin-page-courses">
+                    <div class="superadmin-page-header">
+                        <h2>Course Management</h2>
+                        <button class="superadmin-btn-primary">
+                            <span class="material-icons">add</span>
+                            Add New Course
+                        </button>
+                    </div>
+                    <div class="superadmin-coming-soon">
+                        <span class="material-icons">construction</span>
+                        <h3>Course Management</h3>
+                        <p>This feature is coming soon!</p>
+                    </div>
+                </div>
+
+                <!-- Add more pages as needed -->
+            </main>
+        </div>
+    </div>
+
+    <!-- SuperAdmin Modals -->
+    <!-- Student Modal -->
+    <div id="superAdminStudentModal" class="superadmin-modal-overlay">
+        <div class="superadmin-modal-content">
+            <div class="superadmin-modal-header">
+                <h2>Add New Student</h2>
+                <span class="superadmin-modal-close" onclick="closeSuperAdminStudentModal()">&times;</span>
+            </div>
+            <form id="superAdminStudentForm">
+                <div class="superadmin-form-row">
+                    <div class="superadmin-form-group">
+                        <label>First Name</label>
+                        <input type="text" name="firstName" required>
+                    </div>
+                    <div class="superadmin-form-group">
+                        <label>Last Name</label>
+                        <input type="text" name="lastName" required>
+                    </div>
+                </div>
+                <div class="superadmin-form-row">
+                    <div class="superadmin-form-group">
+                        <label>Class</label>
+                        <select name="class" required>
+                            <option value="">Select Class</option>
+                            <option>Class 10</option>
+                            <option>Class 9</option>
+                            <option>Class 8</option>
+                        </select>
+                    </div>
+                    <div class="superadmin-form-group">
+                        <label>Section</label>
+                        <select name="section" required>
+                            <option value="">Select Section</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="superadmin-form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="superadmin-form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" required>
+                </div>
+                <button type="submit" class="superadmin-full-btn">Add Student</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Staff Modal -->
+    <div id="superAdminStaffModal" class="superadmin-modal-overlay">
+        <div class="superadmin-modal-content">
+            <div class="superadmin-modal-header">
+                <h2>Add New Staff Member</h2>
+                <span class="superadmin-modal-close" onclick="closeSuperAdminStaffModal()">&times;</span>
+            </div>
+            <form id="superAdminStaffForm">
+                <div class="superadmin-form-row">
+                    <div class="superadmin-form-group">
+                        <label>First Name</label>
+                        <input type="text" name="firstName" required>
+                    </div>
+                    <div class="superadmin-form-group">
+                        <label>Last Name</label>
+                        <input type="text" name="lastName" required>
+                    </div>
+                </div>
+                <div class="superadmin-form-row">
+                    <div class="superadmin-form-group">
+                        <label>Staff ID</label>
+                        <input type="text" name="staffId" required>
+                    </div>
+                    <div class="superadmin-form-group">
+                        <label>Department</label>
+                        <select name="department" required>
+                            <option value="">Select Department</option>
+                            <option>Mathematics</option>
+                            <option>Science</option>
+                            <option>English</option>
+                            <option>Social Studies</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="superadmin-form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="superadmin-form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" required>
+                </div>
+                <button type="submit" class="superadmin-full-btn">Add Staff Member</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Class Allocation Modal -->
+    <div id="superAdminClassAllocationModal" class="superadmin-modal-overlay">
+        <div class="superadmin-modal-content">
+            <div class="superadmin-modal-header">
+                <h2>Class Allocation</h2>
+                <span class="superadmin-modal-close" onclick="closeSuperAdminClassAllocationModal()">&times;</span>
+            </div>
+            <form id="superAdminClassAllocationForm">
+                <div class="superadmin-form-row">
+                    <div class="superadmin-form-group">
+                        <label>Academic Year</label>
+                        <select name="academicYear" required>
+                            <option value="">Select Academic Year</option>
+                            <option>2024-2025</option>
+                            <option>2025-2026</option>
+                        </select>
+                    </div>
+                    <div class="superadmin-form-group">
+                        <label>Class</label>
+                        <select name="class" required>
+                            <option value="">Select Class</option>
+                            <option>Class 10</option>
+                            <option>Class 9</option>
+                            <option>Class 8</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="superadmin-form-row">
+                    <div class="superadmin-form-group">
+                        <label>Subject</label>
+                        <select name="subject" required>
+                            <option value="">Select Subject</option>
+                            <option>Mathematics</option>
+                            <option>Science</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                    <div class="superadmin-form-group">
+                        <label>Teacher</label>
+                        <select name="teacher" required>
+                            <option value="">Select Teacher</option>
+                            <option>Dr. Sarah Wilson</option>
+                            <option>Prof. John Smith</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="superadmin-full-btn">Allocate Class</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="superadmin-dashboard.js"></script>
+</body>
+
+</html>

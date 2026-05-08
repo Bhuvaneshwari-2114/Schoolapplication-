@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=person" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Superadmin.css">
+</head>
+
+<body>
+
+    <!-- ==================== WELCOME PAGE ==================== -->
+    <div id="welcomePage" class="page-view active">
+        <!-- Superadmin button at left side -->
+        <div class="superadmin-link-container">
+            <button class="superadmin-link" onclick="showSuperAdminLogin()">
+                <span class="material-icons">admin_panel_settings</span>
+                SuperAdmin
+            </button>
+        </div>
+        
+        <div class="welcome-card">
+            <h1>Welcome !</h1>
+            <div class="welcome-buttons">
+                <button class="welcome-btn" onclick="redirectToStudentPage()">STUDENT</button>
+                <button class="welcome-btn" onclick="redirectToStaffPage()">STAFF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SUPER ADMIN LOGIN PAGE ==================== -->
+    <div id="superAdminLoginPage" class="page-view">
+        <div class="super-admin-login-container">
+            <div class="super-admin-left">
+                <div class="admin-welcome-section">
+                    <div class="admin-avatar">
+                        <img src="image/STAFF.png" alt="Admin Avatar">
+                        <div class="admin-badge">✓</div>
+                    </div>
+                    <h2>Welcome Back!</h2>
+                    <p>Access the Super Admin dashboard to manage school resources, users, and system settings securely.</p>
+                    <div class="secure-badge">
+                        <span class="material-icons">security</span>
+                        Secure System
+                    </div>
+                </div>
+            </div>
+            <div class="super-admin-right">
+                <div class="admin-header">
+                    <div class="admin-icon">
+                        <span class="material-icons">school</span>
+                    </div>
+                    <h2>School Admin</h2>
+                    <p>SUPER ADMIN LOGIN</p>
+                </div>
+                
+                <div class="admin-form">
+                    <div class="form-group">
+                        <span class="material-icons">person</span>
+                        <input type="text" id="adminUsername" placeholder="Admin ID or Username">
+                    </div>
+
+                    <div class="form-group">
+                        <span class="material-icons">lock</span>
+                        <input type="password" id="adminPassword" placeholder="Password">
+                        <span class="material-icons password-toggle">visibility</span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberAdmin">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button class="admin-login-btn" onclick="handleSuperAdminLogin()">Sign In to Dashboard</button>
+                    <button class="admin-back-btn" onclick="backToWelcomePage()">← Back to Welcome</button>
+                </div>
+
+                <div class="admin-footer">
+                    <p>© 2024 School Management System - Secure Admin Portal</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIN PAGE ==================== -->
+    <div id="loginPage" class="page-view">
+        <div class="login-container">
+            <div class="login-left">
+                <img src="image/Group 75.png" height="340px" width="240px">
+            </div>
+            <div class="login-right">
+                <h2 id="loginTitle">Student Login</h2>
+
+                <div class="form-group">
+                    <label id="idLabel">Staff ID</label>
+                    <input type="text" id="admissionNumber" placeholder="Enter staff ID">
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter Password">
+                </div>
+
+                <button class="login-btn" onclick="handleLogin()">Login</button>
+                <button class="back-btn" onclick="showWelcomePage()">← Back to Welcome</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD PAGE ==================== -->
+    <div id="dashboardPage" class="page-view">
+        <div class="app-container" id="appContainer">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <img src="image/logo.png" alt="Logo">
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-page="dashboard">
+                        <span class="material-icons">dashboard</span>
+                        <span>Dashboard</span>
+                    </button>
+
+                    <!-- ACADEMICS Section -->
+                    <div class="nav-section">
+                        <button class="nav-section-header" data-section="academics">
+                            <span class="section-title">ACADEMICS</span>
+                            <span class="material-icons">expand_more</span>
+                        </button>
+                        <div class="nav-section-content" id="section-academics">
+                            <button class="nav-item" data-page="students">
+                                <span class="material-symbols-outlined">person</span>
+                                <span>Students</span>
+                            </button>
+                            <button class="nav-item" data-page="staff">
+                                <span class="material-icons">groups</span>
+                                <span>Staff</span>
+                            </button>
+                            <button class="nav-item" data-page="courses">
+                                <span class="material-icons">schedule</span>
+                                <span>Academic Plan</span>
+                            </button>
+                            <button class="nav-item" data-page="feedback">
+                                <span class="material-icons">school</span>
+                                <span>Exam Mgmt.</span>
+                            </button>
+                            <button class="nav-item" data-page="assessment">
+                                <span class="material-icons">assessment</span>
+                                <span>Assessment</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- OPERATIONS Section -->
+                    <div class="nav-section">
+                        <button class="nav-section-header collapsed" data-section="operations">
+                            <span class="section-title">OPERATIONS</span>
+                            <span class="material-icons">expand_more</span>
+                        </button>
+                        <div class="nav-section-content collapsed" id="section-operations">
+                            <button class="nav-item" data-page="assignment">
+                                <span class="material-icons">assignment</span>
+                                <span>Assignment</span>
+                            </button>
+                            <button class="nav-item" data-page="reports">
+                                <span class="material-icons">bar_chart</span>
+                                <span>Reports</span>
+                            </button>
+                            <button class="nav-item" data-page="messages">
+                                <span class="material-icons">chat</span>
+                                <span>Communication</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SYSTEM Section -->
+                    <div class="nav-section">
+                        <button class="nav-section-header collapsed" data-section="system">
+                            <span class="section-title">SYSTEM</span>
+                            <span class="material-icons">expand_more</span>
+                        </button>
+                        <div class="nav-section-content collapsed" id="section-system">
+                            <button class="nav-item" data-page="obe">
+                                <span class="material-icons">track_changes</span>
+                                <span>OBE</span>
+                            </button>
+                            <button class="nav-item" data-page="services">
+                                <span class="material-icons">settings</span>
+                                <span>Services</span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="main-wrapper">
+                <!-- Header -->
+                <header class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menuToggle">
+                            <span class="material-icons">menu</span>
+                        </button>
+                        <div class="search-box">
+                            <span class="material-icons">search</span>
+                            <input type="text" placeholder="Search">
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn-primary" onclick="openClassAllocationModal()">Class Allocation</button>
+                        <span class="material-icons icon-btn">apps</span>
+                        <span class="material-icons icon-btn">notifications</span>
+                        <div class="user-profile">
+                            <div class="avatar">EP</div>
+                            <span class="user-name">Eknath Prasath</span>
+                            <span class="material-icons">expand_more</span>
+                        </div>
+                        <span class="material-icons icon-btn" onclick="handleLogout()">power_settings_new</span>
+                    </div>
+                </header>
+
+                <!-- Pages Container -->
+                <main class="content-area">
+                    <!-- Dashboard Page -->
+                    <div class="page active" id="page-dashboard">
+                        <div class="dashboard-grid">
+                            <!-- Schedule Card -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Schedule</h3>
+                                    <button class="view-all-btn" onclick="navigateToPage('calendar')">
+                                        View All <span class="material-icons">arrow_forward</span>
+                                    </button>
+                                </div>
+                                <div class="schedule-list">
+                                    <div class="schedule-item">
+                                        <div class="schedule-date">
+                                            <span class="day">15</span>
+                                            <span class="month">Dec</span>
+                                        </div>
+                                        <div class="schedule-content">
+                                            <p class="schedule-title">Mathematics Test</p>
+                                            <p class="schedule-subtitle">9:00 AM • Room 101</p>
+                                        </div>
+
+                                    </div>
+                                    <div class="schedule-item">
+                                        <div class="schedule-date">
+                                            <span class="day">15</span>
+                                            <span class="month">Dec</span>
+                                        </div>
+                                        <div class="schedule-content">
+                                            <p class="schedule-title">Physics Lab</p>
+                                            <p class="schedule-subtitle">11:30 AM • Lab 203</p>
+                                        </div>
+
+                                    </div>
+                                    <div class="schedule-item">
+                                        <div class="schedule-date">
+                                            <span class="day">16</span>
+                                            <span class="month">Dec</span>
+                                        </div>
+                                        <div class="schedule-content">
+                                            <p class="schedule-title">Computer Science Lab</p>
+                                            <p class="schedule-subtitle">2:00 PM •computer Lab</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Messages Card -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title-group">
+                                        <h3>Messages</h3>
+                                        <span class="badge">10</span>
+                                    </div>
+                                    <button class="view-all-btn" onclick="navigateToPage('messages')">
+                                        View All <span class="material-icons">arrow_forward</span>
+                                    </button>
+                                </div>
+                                <div class="messages-list">
+                                    <div class="message-item">
+                                        <div class="message-avatar">A</div>
+                                        <div class="message-content">
+                                            <p class="message-title">ABC OFFI... CircularNo.Annual</p>
+                                            <p class="message-time">a moment ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-item">
+                                        <div class="message-avatar bg-green">A</div>
+                                        <div class="message-content">
+                                            <p class="message-title">ABC OFFI... CircularNo.Annual</p>
+                                            <p class="message-time">a moment ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-item">
+                                        <div class="message-avatar bg-yellow">A</div>
+                                        <div class="message-content">
+                                            <p class="message-title">ABC OFFI... CircularNo.Annual</p>
+                                            <p class="message-time">a moment ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-item">
+                                        <div class="message-avatar">A</div>
+                                        <div class="message-content">
+                                            <p class="message-title">ABC OFFI... CircularNo.Annal</p>
+                                            <p class="message-time">a moment ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Examinations Card -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Examinations</h3>
+                                    <select class="year-select">
+                                        <option>jan</option>
+                                    </select>
+                                </div>
+                                <div class="exam-list">
+                                    <div class="exam-item">
+                                        <span class="material-icons">description</span>
+                                        <div>
+                                            <p class="exam-title">Mathematics </p>
+                                            <p class="exam-meta">Mid-Term Test, 24-Oct-2025</p>
+                                        </div>
+                                    </div>
+                                    <div class="exam-item">
+                                        <span class="material-icons">description</span>
+                                        <div>
+                                            <p class="exam-title">Biology</p>
+                                            <p class="exam-meta">Mid-Term Test, 25-Oct-2025</p>
+                                        </div>
+                                    </div>
+                                    <div class="exam-item">
+                                        <span class="material-icons">description</span>
+                                        <div>
+                                            <p class="exam-title">History </p>
+                                            <p class="exam-meta">Mid-Term Test, 26-Oct-2025</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Holidays Card -->
+                        <div class="card full-width">
+                            <div class="card-header">
+                                <h3>Holiday & Events</h3>
+                                <button class="view-all-btn" onclick="navigateToPage('holidays')">
+                                    View Calendar <span class="material-icons">arrow_forward</span>
+                                </button>
+                            </div>
+                            <div class="holidays-list">
+                                <div class="holiday-item">
+                                    <div class="holiday-date">
+                                        <span class="day">25</span>
+                                        <span class="month">Dec</span>
+                                    </div>
+                                    <div class="holiday-content">
+                                        <p class="holiday-title">Christmas Day</p>
+                                        <p class="holiday-subtitle">Public Holiday</p>
+                                    </div>
+                                    <div class="holiday-type christmas">
+                                        <span class="material-icons">celebration</span>
+                                    </div>
+                                </div>
+                                <div class="holiday-item">
+                                    <div class="holiday-date">
+                                        <span class="day">01</span>
+                                        <span class="month">Jan</span>
+                                    </div>
+                                    <div class="holiday-content">
+                                        <p class="holiday-title">New Year</p>
+                                        <p class="holiday-subtitle">Public Holiday</p>
+                                    </div>
+                                    <div class="holiday-type newyear">
+                                        <span class="material-icons">celebration</span>
+                                    </div>
+                                </div>
+                                <div class="holiday-item">
+                                    <div class="holiday-date">
+                                        <span class="day">14-17</span>
+                                        <span class="month">Jan</span>
+                                    </div>
+                                    <div class="holiday-content">
+                                        <p class="holiday-title">Pongal </p>
+                                        <p class="holiday-subtitle">Holiday</p>
+                                    </div>
+                                    <div class="holiday-type national">
+                                        <span class="material-icons">favorite</span>
+                                    </div>
+                                </div>
+                                <div class="holiday-item">
+                                    <div class="holiday-date">
+                                        <span class="day">26</span>
+                                        <span class="month">Jan</span>
+                                    </div>
+                                    <div class="holiday-content">
+                                        <p class="holiday-title">Republic Day</p>
+                                        <p class="holiday-subtitle">National Holiday</p>
+                                    </div>
+                                    <div class="holiday-type cultural">
+                                        <span class="material-icons">flag</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Students Page -->
+                    <div class="page" id="page-students">
+                        <div class="page-header">
+                            <h2>All Students</h2>
+                            <button class="btn-primary" id="openModalBtn">+ New Student</button>
+                        </div>
+                        <div class="filters">
+                            <div class="search-input-wrapper">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="Search by name, roll number...">
+                            </div>
+                            <select class="filter-select">
+                                <option>Filter by Class</option>
+                            </select>
+                            <select class="filter-select">
+                                <option disabled>Filter by Subject</option>
+                                <option>Tamil</option>
+                                <option>English</option>
+                                <option>Science</option>
+                                <option>Maths</option>
+                                <option>Social</option>
+                                <option>Computer Science</option>
+                            </select>
+                        </div>
+                        <div class="data-table">
+                            <div class="table-header">
+                                <div>Name</div>
+                                <div>Roll No.</div>
+                                <div>Class</div>
+                                <div>Subject</div>
+                                <div></div>
+                            </div>
+                            <div class="table-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-red">A</div>
+                                    <div>
+                                        <p class="name">Arun</p>
+                                        <p class="email">arun001.std@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div>01</div>
+                                <div>II-'B'</div>
+                                <div>Tamil</div>
+                                <div class="text-right">
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-purple">B</div>
+                                    <div>
+                                        <p class="name">Banu Priya</p>
+                                        <p class="email">Banu Priya02.std@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div>02</div>
+                                <div>III-'C'</div>
+                                <div>Social Science</div>
+                                <div class="text-right">
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-green">D</div>
+                                    <div>
+                                        <p class="name">Dharun</p>
+                                        <p class="email">dharun003.std@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div>03</div>
+                                <div>V-'A'</div>
+                                <div>Computer Science</div>
+                                <div class="text-right">
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-red">F</div>
+                                    <div>
+                                        <p class="name">Franklin</p>
+                                        <p class="email">Franklin004.std@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div>04</div>
+                                <div>IV-'B'</div>
+                                <div>Maths</div>
+                                <div class="text-right">
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                            </div>
+                            <div class="table-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-purple">G</div>
+                                    <div>
+                                        <p class="name">Gugan</p>
+                                        <p class="email">gugan005.std@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div>05</div>
+                                <div>II-'B'</div>
+                                <div>Tamil</div>
+                                <div class="text-right">
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                            </div>
+                            <div class="pagination">
+                                <p>Showing 1 to 5 of 128 results</p>
+                                <div>
+                                    <button class="btn-secondary">Previous</button>
+                                    <button class="btn-primary">Next</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- STUDENT FORM POPUP -->
+                    <div id="newStudentModal" class="modal-overlay">
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <h2>New Student Registration</h2>
+                                <span class="modal-close" id="closeModalBtn">&times;</span>
+                            </div>
+
+                            <form id="newStudentForm">
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Class</label>
+                                        <input type="text" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Section</label>
+                                        <input type="text" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Father's Name</label>
+                                        <input type="text" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mother's Name</label>
+                                        <input type="text" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Parent Mobile Number</label>
+                                    <input type="tel" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <select required>
+                                        <option value="">Select Gender</option>
+                                        <option>Male</option>
+                                        <option>Female</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Student Photo</label>
+                                    <input type="file" accept="image/*">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Address</label>
+                                    <textarea rows="3" required></textarea>
+                                </div>
+
+                                <button type="submit" class="full-btn">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- Staff Page -->
+                    <div class="page" id="page-staff">
+                        <div class="page-header">
+                            <h2>All Staff</h2>
+                            <button class="btn-primary" onclick="openNewStaffModal()">+ New Staff</button>
+                        </div>
+                        <div class="filters">
+                            <div class="search-input-wrapper">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="Search by name...">
+                            </div>
+                            <div class="dropdown-checkbox">
+                                <button class="dropdown-btn">Filter by subject code ▼</button>
+                                <div class="dropdown-content">
+                                    <label><input type="checkbox" value="class"> Class</label>
+                                    <label><input type="checkbox" value="tamil"> Subject</label>
+                                    <label><input type="checkbox" value="name"> Name</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="data-table">
+                            <div class="table-header staff-header">
+                                <div>Name</div>
+                                <div>Class</div>
+                                <div>contact No</div>
+                                <div>Subject</div>
+                            </div>
+                            <div class="table-row staff-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-red">VK</div>
+                                    <p class="name">Dr.R.Varun Kumar</p>
+                                </div>
+                                <div>II-B</div>
+                                <div>9870654321</div>
+                                <div class="subject-name">Computer Science</div>
+                            </div>
+                            <div class="table-row staff-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-red">M</div>
+                                    <p class="name">Dr.S.Mohan</p>
+                                </div>
+                                <div>IV-C</div>
+                                <div>7654321890</div>
+                                <div class="subject-name">Mathematics</div>
+                            </div>
+                            <div class="table-row staff-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-red">AR</div>
+                                    <p class="name">Dr.A.Ram</p>
+                                </div>
+                                <div>X-A</div>
+                                <div>9543267890</div>
+                                <div class="subject-name">Tamil</div>
+                            </div>
+                            <div class="table-row staff-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-red">N</div>
+                                    <p class="name">Mrs.Nancy</p>
+                                </div>
+                                <div>XI-B</div>
+                                <div>8769054321</div>
+                                <div class="subject-name">English</div>
+                            </div>
+                            <div class="table-row staff-row">
+                                <div class="student-name">
+                                    <div class="avatar-sm bg-red">K</div>
+                                    <p class="name">Mrs.K.kavitha</p>
+                                </div>
+                                <div>I-A</div>
+                                <div>6543762902</div>
+                                <div class="subject-name">Biology</div>
+                            </div>
+                            <div class="pagination">
+                                <p>Showing 1 to 5 of 15 results</p>
+                                <div>
+                                    <button class="btn-secondary">Previous</button>
+                                    <button class="btn-primary">Next</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Courses Page -->
+                    <div class="page" id="page-courses">
+                        <div class="courses-header">
+                            <h2>All Subject</h2>
+                            <p>Name Of the School</p>
+                        </div>
+                        <div class="search-center">
+                            <span class="material-icons">search</span>
+                            <input type="text" placeholder="Search Courses">
+                        </div>
+                        <div class="courses-grid">
+                            <div class="course-card">
+                                <div class="course-image">
+                                    <img src="image/Rectangle 17.png" alt="Course">
+                                </div>
+                                <div class="course-info bg-green">
+                                    <p>"II-B". TAMIL</p>
+                                </div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-image">
+                                    <img src="image/Rectangle 17.png" alt="Course">
+                                </div>
+                                <div class="course-info bg-pink">
+                                    <p>"III-A". ENGLISH</p>
+                                </div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-image">
+                                    <img src="image/Rectangle 17.png" alt="Course">
+                                </div>
+                                <div class="course-info bg-blue">
+                                    <p>"IV-C". MATHS</p>
+                                </div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-image">
+                                    <img src="image/Rectangle 17.png" alt="Course">
+                                </div>
+                                <div class="course-info bg-yellow">
+                                    <p>"V-A". SCIENCE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Page -->
+                    <div class="page" id="page-feedback">
+                        <h2 class="page-title">Student Feedback (Portal)</h2>
+                        <div class="card">
+                            <div class="feedback-header">
+                                <span class="material-icons">check_circle</span>
+                                <h3>Selection</h3>
+                            </div>
+                            <div class="feedback-form">
+                                <select>
+                                    <option>School Name</option>
+                                </select>
+                                <select>
+                                    <option>Select Class</option>
+                                </select>
+                                <select>
+                                    <option>Select Section </option>
+                                </select>
+                                <select>
+                                    <option>Select Subject</option>
+                                </select>
+                                <select>
+                                    <option>Select Session</option>
+                                </select>
+                                <select>
+                                    <option>Select Staff</option>
+                                </select>
+                                <select>
+                                    <option>Select Examination</option>
+                                </select>
+                                <select>
+                                    <option>Select Year </option>
+                                </select>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="staffWise">
+                                <label for="staffWise">Create feedback subject along staff wise</label>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-secondary">
+                                    <span class="material-icons">refresh</span> Reset
+                                </button>
+                                <button class="btn-primary">
+                                    <span class="material-icons">search</span> Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Page -->
+                    <div class="page" id="page-messages">
+                        <div class="page-header-simple">
+                            <h2>All Messages</h2>
+                            <p>View and manage all circulars and communications.</p>
+                        </div>
+                        <div class="search-card">
+                            <span class="material-icons">search</span>
+                            <input type="text" placeholder="Search Message...">
+                        </div>
+                        <div class="card">
+                            <div class="message-list-full">
+                                <div class="message-full-item">
+                                    <div class="message-full-left">
+                                        <div class="message-avatar-lg">A</div>
+                                        <div>
+                                            <p class="message-sender">ABC OFFICIAL</p>
+                                            <p class="message-subject">CircularNO:Annual Examination Apr/Mar - Reg</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-full-right">
+                                        <p class="message-date">Nov 20</p>
+                                        <p class="message-ago">a month ago</p>
+                                    </div>
+                                </div>
+                                <div class="message-full-item">
+                                    <div class="message-full-left">
+                                        <div class="message-avatar-lg">A</div>
+                                        <div>
+                                            <p class="message-sender">ABC OFFICIAL</p>
+                                            <p class="message-subject">CircularNO:Annual Examination Apr/Mar - Reg</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-full-right">
+                                        <p class="message-date">Nov 20</p>
+                                        <p class="message-ago">a month ago</p>
+                                    </div>
+                                </div>
+                                <div class="message-full-item">
+                                    <div class="message-full-left">
+                                        <div class="message-avatar-lg">A</div>
+                                        <div>
+                                            <p class="message-sender">ABC OFFICIAL</p>
+                                            <p class="message-subject">CircularNO:Annual Examination Apr/Mar - Reg</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-full-right">
+                                        <p class="message-date">Nov 20</p>
+                                        <p class="message-ago">a month ago</p>
+                                    </div>
+                                </div>
+                                <div class="message-full-item">
+                                    <div class="message-full-left">
+                                        <div class="message-avatar-lg">A</div>
+                                        <div>
+                                            <p class="message-sender">ABC OFFICIAL</p>
+                                            <p class="message-subject">CircularNO.409-Sem Examination Apr/Mar - Reg</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-full-right">
+                                        <p class="message-date">Nov 20</p>
+                                        <p class="message-ago">a month ago</p>
+                                    </div>
+                                </div>
+                                <div class="message-full-item">
+                                    <div class="message-full-left">
+                                        <div class="message-avatar-lg">A</div>
+                                        <div>
+                                            <p class="message-sender">ABC OFFICIAL</p>
+                                            <p class="message-subject">CircularNO.409-Sem Examination Apr/Mar - Reg</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-full-right">
+                                        <p class="message-date">Nov 20</p>
+                                        <p class="message-ago">a month ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assignment Page -->
+                    <div class="page" id="page-assignment">
+                        <div class="page-header">
+                            <h2>Assignments</h2>
+                            <button class="btn-primary" id="addAssignmentBtn">+ Add Assignment</button>
+                        </div>
+                        <div class="filters">
+                            <div class="search-input-wrapper">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="Search assignments...">
+                            </div>
+                            <select class="filter-select">
+                                <option>All Classes</option>
+                                <option>Class 10</option>
+                                <option>Class 9</option>
+                                <option>Class 8</option>
+                                <option>Class 7</option>
+                                <option>Class 6</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Subjects</option>
+                                <option>Mathematics</option>
+                                <option>Science</option>
+                                <option>English</option>
+                                <option>Social Studies</option>
+                                <option>Hindi</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Status</option>
+                                <option>Active</option>
+                                <option>Completed</option>
+                                <option>Overdue</option>
+                            </select>
+                        </div>
+                        <div class="assignments-grid">
+                            <div class="assignment-card active">
+                                <div class="assignment-header">
+                                    <div class="assignment-badge active">Active</div>
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                                <h3>Mathematics Worksheet - Fractions</h3>
+                                <p class="assignment-subject">Mathematics • Class 8-A</p>
+                                <p class="assignment-description">Complete the worksheet on adding and subtracting
+                                    fractions. Show all working steps clearly.</p>
+                                <div class="assignment-footer">
+                                    <div class="assignment-date">
+                                        <span class="material-icons">event</span>
+                                        <span>Due: Jan 20, 2025</span>
+                                    </div>
+                                    <div class="assignment-submissions">
+                                        <span class="material-icons">assignment_turned_in</span>
+                                        <span>28/35 Submitted</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="assignment-card completed">
+                                <div class="assignment-header">
+                                    <div class="assignment-badge completed">Completed</div>
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                                <h3>Science Project - Solar System</h3>
+                                <p class="assignment-subject">Science • Class 7-B</p>
+                                <p class="assignment-description">Create a model of the solar system and write a report
+                                    about each planet.</p>
+                                <div class="assignment-footer">
+                                    <div class="assignment-date">
+                                        <span class="material-icons">event</span>
+                                        <span>Due: Jan 10, 2025</span>
+                                    </div>
+                                    <div class="assignment-submissions">
+                                        <span class="material-icons">assignment_turned_in</span>
+                                        <span>32/32 Submitted</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="assignment-card overdue">
+                                <div class="assignment-header">
+                                    <div class="assignment-badge overdue">Overdue</div>
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                                <h3>English Essay - My School</h3>
+                                <p class="assignment-subject">English • Class 9-C</p>
+                                <p class="assignment-description">Write a 300-word essay about your school experience
+                                    and what makes it special.</p>
+                                <div class="assignment-footer">
+                                    <div class="assignment-date">
+                                        <span class="material-icons">event</span>
+                                        <span>Due: Jan 5, 2025</span>
+                                    </div>
+                                    <div class="assignment-submissions">
+                                        <span class="material-icons">assignment_turned_in</span>
+                                        <span>25/38 Submitted</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="assignment-card active">
+                                <div class="assignment-header">
+                                    <div class="assignment-badge active">Active</div>
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                                <h3>Social Studies Map Work</h3>
+                                <p class="assignment-subject">Social Studies • Class 6-A</p>
+                                <p class="assignment-description">Mark the major rivers and mountains of India on the
+                                    outline map provided.</p>
+                                <div class="assignment-footer">
+                                    <div class="assignment-date">
+                                        <span class="material-icons">event</span>
+                                        <span>Due: Jan 25, 2025</span>
+                                    </div>
+                                    <div class="assignment-submissions">
+                                        <span class="material-icons">assignment_turned_in</span>
+                                        <span>18/30 Submitted</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="assignment-card active">
+                                <div class="assignment-header">
+                                    <div class="assignment-badge active">Active</div>
+                                    <span class="material-icons">more_vert</span>
+                                </div>
+                                <h3>Hindi Grammar Exercise</h3>
+                                <p class="assignment-subject">Hindi • Class 10-B</p>
+                                <p class="assignment-description">Complete exercises 1-5 from Chapter 3 on Sandhi and
+                                    Samas in your workbook.</p>
+                                <div class="assignment-footer">
+                                    <div class="assignment-date">
+                                        <span class="material-icons">event</span>
+                                        <span>Due: Jan 22, 2025</span>
+                                    </div>
+                                    <div class="assignment-submissions">
+                                        <span class="material-icons">assignment_turned_in</span>
+                                        <span>22/36 Submitted</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Assignment Modal -->
+                    <div id="addAssignmentModal" class="modal-overlay">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Add New Assignment</h2>
+                                <span class="modal-close" id="closeAssignmentModalBtn">&times;</span>
+                            </div>
+                            <form id="addAssignmentForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Assignment Title</label>
+                                        <input type="text" placeholder="Enter assignment title" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Subject</label>
+                                        <select required>
+                                            <option value="">Select Subject</option>
+                                            <option>Mathematics</option>
+                                            <option>Science</option>
+                                            <option>English</option>
+                                            <option>Social Studies</option>
+                                            <option>Hindi</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Class</label>
+                                        <select required>
+                                            <option value="">Select Class</option>
+                                            <option>Class 10</option>
+                                            <option>Class 9</option>
+                                            <option>Class 8</option>
+                                            <option>Class 7</option>
+                                            <option>Class 6</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Section</label>
+                                        <select required>
+                                            <option value="">Select Section</option>
+                                            <option>A</option>
+                                            <option>B</option>
+                                            <option>C</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Due Date</label>
+                                        <input type="date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Priority</label>
+                                        <select required>
+                                            <option value="">Select Priority</option>
+                                            <option>High</option>
+                                            <option>Medium</option>
+                                            <option>Low</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Assignment Description</label>
+                                    <textarea rows="4" placeholder="Enter detailed assignment instructions"
+                                        required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Attach Files (Optional)</label>
+                                    <input type="file" multiple accept=".pdf,.doc,.docx,.jpg,.png">
+                                </div>
+                                <button type="submit" class="full-btn">Add Assignment</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Assessment Page -->
+                    <div class="page" id="page-assessment">
+                        <div class="page-header">
+                            <h2>Assessment Management</h2>
+                            <button class="btn-primary" id="createAssessmentBtn">+ Create Assessment</button>
+                        </div>
+
+                        <!-- Filter Section -->
+                        <div class="filters">
+                            <div class="search-input-wrapper">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="Search assessments...">
+                            </div>
+                            <select class="filter-select">
+                                <option>All Classes</option>
+                                <option>Class 10</option>
+                                <option>Class 9</option>
+                                <option>Class 8</option>
+                                <option>Class 7</option>
+                                <option>Class 6</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Subjects</option>
+                                <option>Mathematics</option>
+                                <option>Science</option>
+                                <option>English</option>
+                                <option>Social Studies</option>
+                                <option>Hindi</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Types</option>
+                                <option>Unit Test</option>
+                                <option>Mid-Term</option>
+                                <option>Final Exam</option>
+                                <option>Quiz</option>
+                            </select>
+                        </div>
+
+                        <div class="assessment-tabs">
+                            <button class="assessment-tab active" data-tab="ongoing">Ongoing</button>
+                            <button class="assessment-tab" data-tab="scheduled">Scheduled</button>
+                            <button class="assessment-tab" data-tab="completed">Completed</button>
+                        </div>
+
+                        <!-- Ongoing Assessments -->
+                        <div class="assessment-content active" id="ongoing-content">
+                            <div class="card">
+                                <div class="assessment-list">
+                                    <div class="assessment-item">
+                                        <div class="assessment-icon">
+                                            <span class="material-icons">quiz</span>
+                                        </div>
+                                        <div class="assessment-details">
+                                            <h4>Mathematics Unit Test - Algebra</h4>
+                                            <p class="assessment-meta">Mathematics • Class 10-A • 50 Marks</p>
+                                            <div class="assessment-stats">
+                                                <div class="stat-item">
+                                                    <span class="material-icons">people</span>
+                                                    <span>35 Students</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">schedule</span>
+                                                    <span>1.5 Hours</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">edit_note</span>
+                                                    <span>Written Test</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="assessment-actions">
+                                            <span class="assessment-status ongoing">Ongoing</span>
+                                            <button class="btn-secondary">View Details</button>
+                                        </div>
+                                    </div>
+                                    <div class="assessment-item">
+                                        <div class="assessment-icon">
+                                            <span class="material-icons">science</span>
+                                        </div>
+                                        <div class="assessment-details">
+                                            <h4>Science Practical - Physics Lab</h4>
+                                            <p class="assessment-meta">Science • Class 9-B • 30 Marks</p>
+                                            <div class="assessment-stats">
+                                                <div class="stat-item">
+                                                    <span class="material-icons">people</span>
+                                                    <span>32 Students</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">schedule</span>
+                                                    <span>2 Hours</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">science</span>
+                                                    <span>Practical</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="assessment-actions">
+                                            <span class="assessment-status ongoing">Ongoing</span>
+                                            <button class="btn-secondary">Monitor</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scheduled Assessments -->
+                        <div class="assessment-content" id="scheduled-content">
+                            <div class="card">
+                                <div class="assessment-list">
+                                    <div class="assessment-item">
+                                        <div class="assessment-icon">
+                                            <span class="material-icons">assignment</span>
+                                        </div>
+                                        <div class="assessment-details">
+                                            <h4>English Mid-Term Examination</h4>
+                                            <p class="assessment-meta">English • Class 8-A • 100 Marks</p>
+                                            <div class="assessment-stats">
+                                                <div class="stat-item">
+                                                    <span class="material-icons">people</span>
+                                                    <span>40 Students</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">schedule</span>
+                                                    <span>3 Hours</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">edit_note</span>
+                                                    <span>Written + Oral</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="assessment-actions">
+                                            <span class="assessment-status scheduled">Jan 15, 2025</span>
+                                            <button class="btn-secondary">Edit</button>
+                                        </div>
+                                    </div>
+                                    <div class="assessment-item">
+                                        <div class="assessment-icon">
+                                            <span class="material-icons">calculate</span>
+                                        </div>
+                                        <div class="assessment-details">
+                                            <h4>Mathematics Quiz - Geometry</h4>
+                                            <p class="assessment-meta">Mathematics • Class 7-C • 25 Marks</p>
+                                            <div class="assessment-stats">
+                                                <div class="stat-item">
+                                                    <span class="material-icons">people</span>
+                                                    <span>38 Students</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">schedule</span>
+                                                    <span>45 Minutes</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">checklist</span>
+                                                    <span>MCQ</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="assessment-actions">
+                                            <span class="assessment-status scheduled">Jan 20, 2025</span>
+                                            <button class="btn-secondary">Edit</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Completed Assessments -->
+                        <div class="assessment-content" id="completed-content">
+                            <div class="card">
+                                <div class="assessment-list">
+                                    <div class="assessment-item">
+                                        <div class="assessment-icon">
+                                            <span class="material-icons">history_edu</span>
+                                        </div>
+                                        <div class="assessment-details">
+                                            <h4>Social Studies Unit Test</h4>
+                                            <p class="assessment-meta">Social Studies • Class 6-B • 40 Marks</p>
+                                            <div class="assessment-stats">
+                                                <div class="stat-item">
+                                                    <span class="material-icons">people</span>
+                                                    <span>30 Students</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">schedule</span>
+                                                    <span>1 Hour</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">grade</span>
+                                                    <span>Avg: 82%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="assessment-actions">
+                                            <span class="assessment-status completed">Completed</span>
+                                            <button class="btn-secondary">View Results</button>
+                                        </div>
+                                    </div>
+                                    <div class="assessment-item">
+                                        <div class="assessment-icon">
+                                            <span class="material-icons">translate</span>
+                                        </div>
+                                        <div class="assessment-details">
+                                            <h4>Hindi Grammar Test</h4>
+                                            <p class="assessment-meta">Hindi • Class 9-A • 35 Marks</p>
+                                            <div class="assessment-stats">
+                                                <div class="stat-item">
+                                                    <span class="material-icons">people</span>
+                                                    <span>36 Students</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">schedule</span>
+                                                    <span>1.5 Hours</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <span class="material-icons">grade</span>
+                                                    <span>Avg: 75%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="assessment-actions">
+                                            <span class="assessment-status completed">Completed</span>
+                                            <button class="btn-secondary">View Results</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="assessment-analytics">
+                            <div class="analytics-card">
+                                <h4>Performance Overview</h4>
+                                <div class="analytics-chart">
+                                    <div class="chart-placeholder">
+                                        <span class="material-icons">bar_chart</span>
+                                        <p>Average Score: 78.5%</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Assessment Statistics</h4>
+                                <div class="stats-grid">
+                                    <div class="stat-box">
+                                        <span class="stat-number">18</span>
+                                        <span class="stat-label">Total Assessments</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-number">12</span>
+                                        <span class="stat-label">Completed</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-number">4</span>
+                                        <span class="stat-label">Scheduled</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-number">2</span>
+                                        <span class="stat-label">Ongoing</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create Assessment Modal -->
+                    <div id="createAssessmentModal" class="modal-overlay">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Create New Assessment</h2>
+                                <span class="modal-close" id="closeAssessmentModalBtn">&times;</span>
+                            </div>
+                            <form id="createAssessmentForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Assessment Title</label>
+                                        <input type="text" placeholder="Enter assessment title" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Subject</label>
+                                        <select required>
+                                            <option value="">Select Subject</option>
+                                            <option>Mathematics</option>
+                                            <option>Science</option>
+                                            <option>English</option>
+                                            <option>Social Studies</option>
+                                            <option>Hindi</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Class</label>
+                                        <select required>
+                                            <option value="">Select Class</option>
+                                            <option>Class 10</option>
+                                            <option>Class 9</option>
+                                            <option>Class 8</option>
+                                            <option>Class 7</option>
+                                            <option>Class 6</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Section</label>
+                                        <select required>
+                                            <option value="">Select Section</option>
+                                            <option>A</option>
+                                            <option>B</option>
+                                            <option>C</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Assessment Type</label>
+                                        <select required>
+                                            <option value="">Select Type</option>
+                                            <option>Unit Test</option>
+                                            <option>Mid-Term Exam</option>
+                                            <option>Final Exam</option>
+                                            <option>Quiz</option>
+                                            <option>Practical</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Total Marks</label>
+                                        <input type="number" placeholder="Enter total marks" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Date</label>
+                                        <input type="date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Duration (Hours)</label>
+                                        <input type="number" step="0.5" placeholder="Enter duration" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea rows="3" placeholder="Enter assessment description"></textarea>
+                                </div>
+                                <button type="submit" class="full-btn">Create Assessment</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Reports Page -->
+                    <div class="page" id="page-reports">
+                        <div class="page-header">
+                            <h2>Reports & Analytics</h2>
+                            <button class="btn-primary">
+                                <span class="material-icons">download</span>
+                                Export Report
+                            </button>
+                        </div>
+                        <div class="report-filters">
+                            <select class="filter-select">
+                                <option>Academic Year 2024-25</option>
+                                <option>Academic Year 2023-24</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Departments</option>
+                                <option>Computer Science</option>
+                                <option>Mathematics</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Classes</option>
+                                <option>II-B.SC</option>
+                                <option>III-A</option>
+                            </select>
+                        </div>
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <div class="report-icon academic">
+                                    <span class="material-icons">school</span>
+                                </div>
+                                <h3>Academic Performance</h3>
+                                <p>Student grades and performance metrics</p>
+                                <button class="btn-secondary">
+                                    View Report
+                                </button>
+                            </div>
+                            <div class="report-card">
+                                <div class="report-icon attendance">
+                                    <span class="material-icons">event_available</span>
+                                </div>
+                                <h3>Attendance Report</h3>
+                                <p>Class-wise attendance statistics</p>
+                                <button class="btn-secondary">
+                                    
+                                    View Report
+                                </button>
+                            </div>
+                            <div class="report-card">
+                                <div class="report-icon assessment">
+                                    <span class="material-icons">assessment</span>
+                                </div>
+                                <h3>Assessment Analysis</h3>
+                                <p>Exam results and question analysis</p>
+                                <button class="btn-secondary">
+                                    
+                                    View Report
+                                </button>
+                            </div>
+                            <div class="report-card">
+                                <div class="report-icon assignment">
+                                    <span class="material-icons">assignment</span>
+                                </div>
+                                <h3>Assignment Tracking</h3>
+                                <p>Submission rates and completion status</p>
+                                <button class="btn-secondary">
+                                    
+                                    View Report
+                                </button>
+                            </div>
+                            <div class="report-card">
+                                <div class="report-icon faculty">
+                                    <span class="material-icons">groups</span>
+                                </div>
+                                <h3>Faculty Performance</h3>
+                                <p>Teaching effectiveness and feedback</p>
+                                <button class="btn-secondary">
+                                    
+                                    View Report
+                                </button>
+                            </div>
+                            <div class="report-card">
+                                <div class="report-icon course">
+                                    <span class="material-icons">menu_book</span>
+                                </div>
+                                <h3>Course Completion</h3>
+                                <p>Curriculum coverage and progress</p>
+                                <button class="btn-secondary">
+                                    
+                                    View Report
+                                </button>
+                            </div>
+                        </div>
+                        <div class="quick-stats">
+                            <div class="stat-card">
+                                <span class="material-icons">trending_up</span>
+                                <div>
+                                    <h4>85.2%</h4>
+                                    <p>Average Attendance</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="material-icons">star</span>
+                                <div>
+                                    <h4>78.5%</h4>
+                                    <p>Average Score</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="material-icons">assignment_turned_in</span>
+                                <div>
+                                    <h4>92%</h4>
+                                    <p>Assignment Completion</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="material-icons">people</span>
+                                <div>
+                                    <h4>128</h4>
+                                    <p>Total Students</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OBE Page -->
+                    <div class="page" id="page-obe">
+                        <div class="page-header">
+                            <h2>Outcome Based Education (OBE)</h2>
+                            <button class="btn-primary" id="addOutcomeBtn">+ Add Outcome</button>
+                        </div>
+                        <div class="obe-tabs">
+                            <button class="obe-tab active" data-obe-tab="program-outcomes">Program Outcomes</button>
+                            <button class="obe-tab" data-obe-tab="course-outcomes">Course Outcomes</button>
+                            <button class="obe-tab" data-obe-tab="attainment">Attainment</button>
+                        </div>
+
+                        <!-- Program Outcomes Tab Content -->
+                        <div class="obe-content active" id="program-outcomes-content">
+                            <div class="card">
+                                <h3>Program Outcomes (PO)</h3>
+                                <div class="obe-list">
+                                    <div class="obe-item">
+                                        <div class="obe-number">PO1</div>
+                                        <div class="obe-item-content">
+                                            <h4>Academic Excellence and Mastery</h4>
+                                            <p>Students will achieve mastery in core academic disciplines through
+                                                rigorous study, demonstrate exceptional performance in assessments,
+                                                maintain consistent academic standards, and exhibit deep understanding
+                                                of subject matter that enables them to excel in higher education and
+                                                competitive examinations.</p>
+                                            <div class="obe-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 94%"></div>
+                                                </div>
+                                                <span class="progress-text">94% Attainment</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="obe-item">
+                                        <div class="obe-number">PO2</div>
+                                        <div class="obe-item-content">
+                                            <h4>Analytical Reasoning and Logic</h4>
+                                            <p>Students will develop advanced analytical skills to break down complex
+                                                problems into manageable components, apply logical reasoning to evaluate
+                                                arguments, synthesize information from diverse sources, and construct
+                                                well-reasoned solutions using systematic approaches and mathematical
+                                                thinking.</p>
+                                            <div class="obe-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 89%"></div>
+                                                </div>
+                                                <span class="progress-text">89% Attainment</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="obe-item">
+                                        <div class="obe-number">PO3</div>
+                                        <div class="obe-item-content">
+                                            <h4>Multilingual Communication Proficiency</h4>
+                                            <p>Students will achieve fluency in multiple languages including English,
+                                                Hindi, and regional languages, demonstrate advanced writing and speaking
+                                                skills, engage in cross-cultural communication, and effectively present
+                                                ideas through various media formats with confidence and cultural
+                                                sensitivity.</p>
+                                            <div class="obe-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 91%"></div>
+                                                </div>
+                                                <span class="progress-text">91% Attainment</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="obe-item">
+                                        <div class="obe-number">PO4</div>
+                                        <div class="obe-item-content">
+                                            <h4>Leadership and Team Dynamics</h4>
+                                            <p>Students will demonstrate exceptional leadership qualities by inspiring
+                                                and motivating peers, managing team projects effectively, resolving
+                                                conflicts diplomatically, taking initiative in challenging situations,
+                                                and fostering collaborative environments that promote collective success
+                                                and mutual growth.</p>
+                                            <div class="obe-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 86%"></div>
+                                                </div>
+                                                <span class="progress-text">86% Attainment</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="obe-item">
+                                        <div class="obe-number">PO5</div>
+                                        <div class="obe-item-content">
+                                            <h4>Innovation and Entrepreneurial Thinking</h4>
+                                            <p>Students will cultivate innovative mindsets by identifying opportunities
+                                                for improvement, developing creative solutions to real-world challenges,
+                                                understanding business principles and market dynamics, and demonstrating
+                                                entrepreneurial skills through project development and implementation.
+                                            </p>
+                                            <div class="obe-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 88%"></div>
+                                                </div>
+                                                <span class="progress-text">88% Attainment</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="obe-item">
+                                        <div class="obe-number">PO6</div>
+                                        <div class="obe-item-content">
+                                            <h4>Research Methodology and Investigation</h4>
+                                            <p>Students will master research methodologies by formulating research
+                                                questions, conducting systematic investigations, utilizing primary and
+                                                secondary sources effectively, analyzing data using statistical methods,
+                                                and presenting findings through comprehensive reports and presentations.
+                                            </p>
+                                            <div class="obe-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 85%"></div>
+                                                </div>
+                                                <span class="progress-text">85% Attainment</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="obe-item">
+                                        <div class="obe-number">PO7</div>
+                                        <div class="obe-item-content">
+                                            <h4>Global Citizenship and Cultural Awareness</h4>
+                                            <p>Students will develop global perspectives by understanding international
+                                                issues, appreciating cultural diversity, demonstrating respect for
+                                                different belief systems, engaging in global conversations, and
+                                                contributing to solutions for worldwide challenges while maintaining
+                                                strong cultural roots.</p>
+                                            <div class="obe-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 87%"></div>
+                                                </div>
+                                                <span class="progress-text">87% Attainment</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="obe-item">
+                                        <div class="obe-number">PO8</div>
+                                        <div class="obe-item-content">
+                                            <h4>Ethical Decision Making and Integrity</h4>
+                                            <p>Students will demonstrate unwavering ethical standards by making
+                                                principled decisions in complex situations, showing honesty and
+                                                transparency in all interactions, taking responsibility for their
+                                                actions, and serving as role models for moral behavior in academic and
+                                                personal contexts.</p>
+                                            <div class="obe-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 92%"></div>
+                                                </div>
+                                                <span class="progress-text">92% Attainment</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course Outcomes Tab Content -->
+                        <div class="obe-content" id="course-outcomes-content">
+                            <div class="course-outcomes-grid">
+                                <div class="course-outcome-card">
+                                    <div class="course-header">
+                                        <h3>Mathematics - Class 10</h3>
+                                        <span class="course-code">MATH-10</span>
+                                    </div>
+                                    <div class="co-list">
+                                        <div class="co-item">
+                                            <div class="co-number">CO1</div>
+                                            <div class="co-content">
+                                                <h4>Algebraic Operations</h4>
+                                                <p>Solve quadratic equations and understand polynomial functions</p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 92%"></div>
+                                                    </div>
+                                                    <span class="progress-text">92%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="co-item">
+                                            <div class="co-number">CO2</div>
+                                            <div class="co-content">
+                                                <h4>Geometric Reasoning</h4>
+                                                <p>Apply geometric principles to solve real-world problems</p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 87%"></div>
+                                                    </div>
+                                                    <span class="progress-text">87%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="co-item">
+                                            <div class="co-number">CO3</div>
+                                            <div class="co-content">
+                                                <h4>Statistical Analysis</h4>
+                                                <p>Interpret data using measures of central tendency and probability</p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 84%"></div>
+                                                    </div>
+                                                    <span class="progress-text">84%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-outcome-card">
+                                    <div class="course-header">
+                                        <h3>Science - Class 10</h3>
+                                        <span class="course-code">SCI-10</span>
+                                    </div>
+                                    <div class="co-list">
+                                        <div class="co-item">
+                                            <div class="co-number">CO1</div>
+                                            <div class="co-content">
+                                                <h4>Scientific Method</h4>
+                                                <p>Design and conduct experiments using scientific methodology</p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 89%"></div>
+                                                    </div>
+                                                    <span class="progress-text">89%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="co-item">
+                                            <div class="co-number">CO2</div>
+                                            <div class="co-content">
+                                                <h4>Life Processes</h4>
+                                                <p>Understand biological systems and life processes in living organisms
+                                                </p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 91%"></div>
+                                                    </div>
+                                                    <span class="progress-text">91%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="co-item">
+                                            <div class="co-number">CO3</div>
+                                            <div class="co-content">
+                                                <h4>Chemical Reactions</h4>
+                                                <p>Analyze chemical reactions and understand periodic properties</p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 86%"></div>
+                                                    </div>
+                                                    <span class="progress-text">86%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-outcome-card">
+                                    <div class="course-header">
+                                        <h3>English - Class 10</h3>
+                                        <span class="course-code">ENG-10</span>
+                                    </div>
+                                    <div class="co-list">
+                                        <div class="co-item">
+                                            <div class="co-number">CO1</div>
+                                            <div class="co-content">
+                                                <h4>Reading Comprehension</h4>
+                                                <p>Analyze and interpret various forms of literature and texts</p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 88%"></div>
+                                                    </div>
+                                                    <span class="progress-text">88%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="co-item">
+                                            <div class="co-number">CO2</div>
+                                            <div class="co-content">
+                                                <h4>Creative Writing</h4>
+                                                <p>Express ideas through various forms of creative and academic writing
+                                                </p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 83%"></div>
+                                                    </div>
+                                                    <span class="progress-text">83%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="co-item">
+                                            <div class="co-number">CO3</div>
+                                            <div class="co-content">
+                                                <h4>Grammar & Vocabulary</h4>
+                                                <p>Apply proper grammar rules and expand vocabulary usage</p>
+                                                <div class="co-progress">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill" style="width: 90%"></div>
+                                                    </div>
+                                                    <span class="progress-text">90%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Attainment Tab Content -->
+                        <div class="obe-content" id="attainment-content">
+                            <div class="attainment-dashboard">
+                                <div class="attainment-summary">
+                                    <h3>Overall Attainment Summary</h3>
+                                    <div class="summary-stats">
+                                        <div class="summary-stat">
+                                            <div class="stat-circle" data-percentage="85">
+                                                <span class="stat-number">85%</span>
+                                            </div>
+                                            <p>Program Outcomes</p>
+                                        </div>
+                                        <div class="summary-stat">
+                                            <div class="stat-circle" data-percentage="88">
+                                                <span class="stat-number">88%</span>
+                                            </div>
+                                            <p>Course Outcomes</p>
+                                        </div>
+                                        <div class="summary-stat">
+                                            <div class="stat-circle" data-percentage="86">
+                                                <span class="stat-number">86%</span>
+                                            </div>
+                                            <p>Overall Attainment</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="attainment-details">
+                                    <div class="attainment-card">
+                                        <h4>Class-wise Attainment</h4>
+                                        <div class="class-attainment-list">
+                                            <div class="class-attainment-item">
+                                                <span class="class-name">Class 10</span>
+                                                <div class="attainment-bar">
+                                                    <div class="attainment-fill" style="width: 92%"></div>
+                                                </div>
+                                                <span class="attainment-percentage">92%</span>
+                                            </div>
+                                            <div class="class-attainment-item">
+                                                <span class="class-name">Class 9</span>
+                                                <div class="attainment-bar">
+                                                    <div class="attainment-fill" style="width: 88%"></div>
+                                                </div>
+                                                <span class="attainment-percentage">88%</span>
+                                            </div>
+                                            <div class="class-attainment-item">
+                                                <span class="class-name">Class 8</span>
+                                                <div class="attainment-bar">
+                                                    <div class="attainment-fill" style="width: 85%"></div>
+                                                </div>
+                                                <span class="attainment-percentage">85%</span>
+                                            </div>
+                                            <div class="class-attainment-item">
+                                                <span class="class-name">Class 7</span>
+                                                <div class="attainment-bar">
+                                                    <div class="attainment-fill" style="width: 83%"></div>
+                                                </div>
+                                                <span class="attainment-percentage">83%</span>
+                                            </div>
+                                            <div class="class-attainment-item">
+                                                <span class="class-name">Class 6</span>
+                                                <div class="attainment-bar">
+                                                    <div class="attainment-fill" style="width: 80%"></div>
+                                                </div>
+                                                <span class="attainment-percentage">80%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="attainment-card">
+                                        <h4>Subject-wise Performance</h4>
+                                        <div class="subject-performance-grid">
+                                            <div class="subject-performance-item">
+                                                <div class="subject-icon math">
+                                                    <span class="material-icons">calculate</span>
+                                                </div>
+                                                <div class="subject-details">
+                                                    <h5>Mathematics</h5>
+                                                    <div class="performance-bar">
+                                                        <div class="performance-fill" style="width: 91%"></div>
+                                                    </div>
+                                                    <span class="performance-text">91% Attainment</span>
+                                                </div>
+                                            </div>
+                                            <div class="subject-performance-item">
+                                                <div class="subject-icon science">
+                                                    <span class="material-icons">science</span>
+                                                </div>
+                                                <div class="subject-details">
+                                                    <h5>Science</h5>
+                                                    <div class="performance-bar">
+                                                        <div class="performance-fill" style="width: 89%"></div>
+                                                    </div>
+                                                    <span class="performance-text">89% Attainment</span>
+                                                </div>
+                                            </div>
+                                            <div class="subject-performance-item">
+                                                <div class="subject-icon english">
+                                                    <span class="material-icons">menu_book</span>
+                                                </div>
+                                                <div class="subject-details">
+                                                    <h5>English</h5>
+                                                    <div class="performance-bar">
+                                                        <div class="performance-fill" style="width: 87%"></div>
+                                                    </div>
+                                                    <span class="performance-text">87% Attainment</span>
+                                                </div>
+                                            </div>
+                                            <div class="subject-performance-item">
+                                                <div class="subject-icon social">
+                                                    <span class="material-icons">public</span>
+                                                </div>
+                                                <div class="subject-details">
+                                                    <h5>Social Studies</h5>
+                                                    <div class="performance-bar">
+                                                        <div class="performance-fill" style="width: 84%"></div>
+                                                    </div>
+                                                    <span class="performance-text">84% Attainment</span>
+                                                </div>
+                                            </div>
+                                            <div class="subject-performance-item">
+                                                <div class="subject-icon hindi">
+                                                    <span class="material-icons">translate</span>
+                                                </div>
+                                                <div class="subject-details">
+                                                    <h5>Hindi</h5>
+                                                    <div class="performance-bar">
+                                                        <div class="performance-fill" style="width: 82%"></div>
+                                                    </div>
+                                                    <span class="performance-text">82% Attainment</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="co-po-mapping-card">
+                                    <h3>CO-PO Mapping Matrix</h3>
+                                    <div class="mapping-table">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Course</th>
+                                                    <th>PO1</th>
+                                                    <th>PO2</th>
+                                                    <th>PO3</th>
+                                                    <th>PO4</th>
+                                                    <th>PO5</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Mathematics</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-medium">2</td>
+                                                    <td class="mapping-medium">2</td>
+                                                    <td class="mapping-high">3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Science</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-medium">2</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-medium">2</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>English</td>
+                                                    <td class="mapping-medium">2</td>
+                                                    <td class="mapping-medium">2</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-medium">2</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Social Studies</td>
+                                                    <td class="mapping-medium">2</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-low">1</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Hindi</td>
+                                                    <td class="mapping-medium">2</td>
+                                                    <td class="mapping-low">1</td>
+                                                    <td class="mapping-high">3</td>
+                                                    <td class="mapping-medium">2</td>
+                                                    <td class="mapping-low">1</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="mapping-legend">
+                                            <span><span class="legend-box mapping-high"></span> High (3)</span>
+                                            <span><span class="legend-box mapping-medium"></span> Medium (2)</span>
+                                            <span><span class="legend-box mapping-low"></span> Low (1)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Outcome Modal -->
+                    <div id="addOutcomeModal" class="modal-overlay">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Add New Outcome</h2>
+                                <span class="modal-close" id="closeOutcomeModalBtn">&times;</span>
+                            </div>
+                            <form id="addOutcomeForm">
+                                <div class="form-group">
+                                    <label>Outcome Type</label>
+                                    <select id="outcomeType" required>
+                                        <option value="">Select Outcome Type</option>
+                                        <option value="program">Program Outcome (PO)</option>
+                                        <option value="course">Course Outcome (CO)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Outcome Code</label>
+                                        <input type="text" id="outcomeCode" placeholder="e.g., PO6 or CO4" required>
+                                    </div>
+                                    <div class="form-group" id="courseGroup" style="display: none;">
+                                        <label>Course/Subject</label>
+                                        <select id="courseSelect">
+                                            <option value="">Select Course</option>
+                                            <option value="mathematics">Mathematics</option>
+                                            <option value="science">Science</option>
+                                            <option value="english">English</option>
+                                            <option value="social">Social Studies</option>
+                                            <option value="hindi">Hindi</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Outcome Title</label>
+                                    <input type="text" id="outcomeTitle" placeholder="Enter outcome title" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Outcome Description</label>
+                                    <textarea id="outcomeDescription" rows="4"
+                                        placeholder="Describe the learning outcome in detail" required></textarea>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Target Attainment (%)</label>
+                                        <input type="number" id="targetAttainment" min="0" max="100" placeholder="85"
+                                            required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Current Attainment (%)</label>
+                                        <input type="number" id="currentAttainment" min="0" max="100" placeholder="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Assessment Methods</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" value="written"> Written Examination</label>
+                                        <label><input type="checkbox" value="practical"> Practical Assessment</label>
+                                        <label><input type="checkbox" value="project"> Project Work</label>
+                                        <label><input type="checkbox" value="presentation"> Presentation</label>
+                                        <label><input type="checkbox" value="portfolio"> Portfolio</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Mapping to Program Outcomes (for Course Outcomes)</label>
+                                    <div class="po-mapping-grid" id="poMappingGrid" style="display: none;">
+                                        <div class="po-mapping-item">
+                                            <label>PO1 - Academic Excellence and Mastery</label>
+                                            <select name="po1">
+                                                <option value="0">No Mapping</option>
+                                                <option value="1">Low (1)</option>
+                                                <option value="2">Medium (2)</option>
+                                                <option value="3">High (3)</option>
+                                            </select>
+                                        </div>
+                                        <div class="po-mapping-item">
+                                            <label>PO2 - Analytical Reasoning and Logic</label>
+                                            <select name="po2">
+                                                <option value="0">No Mapping</option>
+                                                <option value="1">Low (1)</option>
+                                                <option value="2">Medium (2)</option>
+                                                <option value="3">High (3)</option>
+                                            </select>
+                                        </div>
+                                        <div class="po-mapping-item">
+                                            <label>PO3 - Multilingual Communication Proficiency</label>
+                                            <select name="po3">
+                                                <option value="0">No Mapping</option>
+                                                <option value="1">Low (1)</option>
+                                                <option value="2">Medium (2)</option>
+                                                <option value="3">High (3)</option>
+                                            </select>
+                                        </div>
+                                        <div class="po-mapping-item">
+                                            <label>PO4 - Leadership and Team Dynamics</label>
+                                            <select name="po4">
+                                                <option value="0">No Mapping</option>
+                                                <option value="1">Low (1)</option>
+                                                <option value="2">Medium (2)</option>
+                                                <option value="3">High (3)</option>
+                                            </select>
+                                        </div>
+                                        <div class="po-mapping-item">
+                                            <label>PO5 - Innovation and Entrepreneurial Thinking</label>
+                                            <select name="po5">
+                                                <option value="0">No Mapping</option>
+                                                <option value="1">Low (1)</option>
+                                                <option value="2">Medium (2)</option>
+                                                <option value="3">High (3)</option>
+                                            </select>
+                                        </div>
+                                        <div class="po-mapping-item">
+                                            <label>PO6 - Research Methodology and Investigation</label>
+                                            <select name="po6">
+                                                <option value="0">No Mapping</option>
+                                                <option value="1">Low (1)</option>
+                                                <option value="2">Medium (2)</option>
+                                                <option value="3">High (3)</option>
+                                            </select>
+                                        </div>
+                                        <div class="po-mapping-item">
+                                            <label>PO7 - Global Citizenship and Cultural Awareness</label>
+                                            <select name="po7">
+                                                <option value="0">No Mapping</option>
+                                                <option value="1">Low (1)</option>
+                                                <option value="2">Medium (2)</option>
+                                                <option value="3">High (3)</option>
+                                            </select>
+                                        </div>
+                                        <div class="po-mapping-item">
+                                            <label>PO8 - Ethical Decision Making and Integrity</label>
+                                            <select name="po8">
+                                                <option value="0">No Mapping</option>
+                                                <option value="1">Low (1)</option>
+                                                <option value="2">Medium (2)</option>
+                                                <option value="3">High (3)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="full-btn">Add Outcome</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Class Allocation Modal -->
+                    <div id="classAllocationModal" class="modal-overlay">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Class Allocation</h2>
+                                <span class="modal-close" id="closeClassAllocationModalBtn">&times;</span>
+                            </div>
+                            <form id="classAllocationForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Academic Year</label>
+                                        <select required>
+                                            <option value="">Select Academic Year</option>
+                                            <option>2024-2025</option>
+                                            <option>2025-2026</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Semester</label>
+                                        <select required>
+                                            <option value="">Select Semester</option>
+                                            <option>Semester 1</option>
+                                            <option>Semester 2</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Class</label>
+                                        <select required>
+                                            <option value="">Select Class</option>
+                                            <option>I-A</option>
+                                            <option>I-B</option>
+                                            <option>II-A</option>
+                                            <option>II-B</option>
+                                            <option>III-A</option>
+                                            <option>III-B</option>
+                                            <option>IV-A</option>
+                                            <option>IV-B</option>
+                                            <option>V-A</option>
+                                            <option>V-B</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Subject</label>
+                                        <select required>
+                                            <option value="">Select Subject</option>
+                                            <option>Tamil</option>
+                                            <option>English</option>
+                                            <option>Mathematics</option>
+                                            <option>Science</option>
+                                            <option>Social Science</option>
+                                            <option>Computer Science</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Teacher</label>
+                                        <select required>
+                                            <option value="">Select Teacher</option>
+                                            <option>Dr.R.Varun Kumar</option>
+                                            <option>Dr.S.Mohan</option>
+                                            <option>Dr.A.Ram</option>
+                                            <option>Mrs.Nancy</option>
+                                            <option>Mrs.K.kavitha</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Room Number</label>
+                                        <input type="text" placeholder="Enter room number" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Time Slot</label>
+                                        <select required>
+                                            <option value="">Select Time Slot</option>
+                                            <option>9:00 AM - 10:00 AM</option>
+                                            <option>10:00 AM - 11:00 AM</option>
+                                            <option>11:30 AM - 12:30 PM</option>
+                                            <option>12:30 PM - 1:30 PM</option>
+                                            <option>2:00 PM - 3:00 PM</option>
+                                            <option>3:00 PM - 4:00 PM</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Days</label>
+                                        <div class="checkbox-group">
+                                            <label><input type="checkbox" value="monday"> Monday</label>
+                                            <label><input type="checkbox" value="tuesday"> Tuesday</label>
+                                            <label><input type="checkbox" value="wednesday"> Wednesday</label>
+                                            <label><input type="checkbox" value="thursday"> Thursday</label>
+                                            <label><input type="checkbox" value="friday"> Friday</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Notes (Optional)</label>
+                                    <textarea rows="3" placeholder="Additional notes or special instructions"></textarea>
+                                </div>
+
+                                <button type="submit" class="full-btn">Allocate Class</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- New Staff Modal -->
+                    <div id="newStaffModal" class="modal-overlay">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Add New Staff Member</h2>
+                                <span class="modal-close" id="closeNewStaffModalBtn">&times;</span>
+                            </div>
+                            <form id="newStaffForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" placeholder="Enter first name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" placeholder="Enter last name" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Staff ID</label>
+                                        <input type="text" placeholder="Enter staff ID" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" placeholder="Enter email address" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="tel" placeholder="Enter phone number" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Gender</label>
+                                        <select required>
+                                            <option value="">Select Gender</option>
+                                            <option>Male</option>
+                                            <option>Female</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Department</label>
+                                        <select required>
+                                            <option value="">Select Department</option>
+                                            <option>Mathematics</option>
+                                            <option>Science</option>
+                                            <option>English</option>
+                                            <option>Tamil</option>
+                                            <option>Social Science</option>
+                                            <option>Computer Science</option>
+                                            <option>Physical Education</option>
+                                            <option>Administration</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Position</label>
+                                        <select required>
+                                            <option value="">Select Position</option>
+                                            <option>Teacher</option>
+                                            <option>Senior Teacher</option>
+                                            <option>Head of Department</option>
+                                            <option>Principal</option>
+                                            <option>Vice Principal</option>
+                                            <option>Administrative Staff</option>
+                                            <option>Support Staff</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Qualification</label>
+                                        <input type="text" placeholder="Enter highest qualification" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Experience (Years)</label>
+                                        <input type="number" placeholder="Enter years of experience" min="0" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Date of Joining</label>
+                                        <input type="date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Salary</label>
+                                        <input type="number" placeholder="Enter monthly salary" min="0" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Subjects Teaching</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" value="tamil"> Tamil</label>
+                                        <label><input type="checkbox" value="english"> English</label>
+                                        <label><input type="checkbox" value="mathematics"> Mathematics</label>
+                                        <label><input type="checkbox" value="science"> Science</label>
+                                        <label><input type="checkbox" value="social"> Social Science</label>
+                                        <label><input type="checkbox" value="computer"> Computer Science</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Address</label>
+                                    <textarea rows="3" placeholder="Enter complete address" required></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Staff Photo</label>
+                                    <input type="file" accept="image/*">
+                                </div>
+
+                                <button type="submit" class="full-btn">Add Staff Member</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Services Page -->
+                    <div class="page" id="page-services">
+                        <div class="page-header">
+                            <h2>System Services</h2>
+                        </div>
+                        <div class="services-grid">
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <span class="material-icons">settings</span>
+                                </div>
+                                <h3>System Configuration</h3>
+                                <p>Configure system settings and preferences</p>
+                                <ul class="service-list">
+                                    <li>Academic Year Settings</li>
+                                    <li>Semester Configuration</li>
+                                    <li>Grading System</li>
+                                    <li>Notification Settings</li>
+                                </ul>
+                                <button class="btn-primary">Configure</button>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <span class="material-icons">security</span>
+                                </div>
+                                <h3>User Management</h3>
+                                <p>Manage users, roles, and permissions</p>
+                                <ul class="service-list">
+                                    <li>Create User Accounts</li>
+                                    <li>Role Assignment</li>
+                                    <li>Access Control</li>
+                                    <li>Password Management</li>
+                                </ul>
+                                <button class="btn-primary">Manage Users</button>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <span class="material-icons">backup</span>
+                                </div>
+                                <h3>Data Backup</h3>
+                                <p>Backup and restore system data</p>
+                                <ul class="service-list">
+                                    <li>Automated Backups</li>
+                                    <li>Manual Backup</li>
+                                    <li>Data Restore</li>
+                                    <li>Export Data</li>
+                                </ul>
+                                <button class="btn-primary">Backup Now</button>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <span class="material-icons">integration_instructions</span>
+                                </div>
+                                <h3>API Integration</h3>
+                                <p>Connect with external systems and services</p>
+                                <ul class="service-list">
+                                    <li>Third-party Integration</li>
+                                    <li>API Keys Management</li>
+                                    <li>Webhook Configuration</li>
+                                    <li>Data Synchronization</li>
+                                </ul>
+                                <button class="btn-primary">Configure APIs</button>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <span class="material-icons">email</span>
+                                </div>
+                                <h3>Email Services</h3>
+                                <p>Configure email notifications and templates</p>
+                                <ul class="service-list">
+                                    <li>SMTP Configuration</li>
+                                    <li>Email Templates</li>
+                                    <li>Bulk Email</li>
+                                    <li>Email Logs</li>
+                                </ul>
+                                <button class="btn-primary">Setup Email</button>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <span class="material-icons">bug_report</span>
+                                </div>
+                                <h3>System Logs</h3>
+                                <p>View system logs and error reports</p>
+                                <ul class="service-list">
+                                    <li>Activity Logs</li>
+                                    <li>Error Tracking</li>
+                                    <li>Audit Trail</li>
+                                    <li>Performance Metrics</li>
+                                </ul>
+                                <button class="btn-primary">View Logs</button>
+                            </div>
+                        </div>
+                        <div class="system-status-card">
+                            <h3>System Status</h3>
+                            <div class="status-grid">
+                                <div class="status-item">
+                                    <span class="status-indicator active"></span>
+                                    <div>
+                                        <h4>Database</h4>
+                                        <p>Operational</p>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-indicator active"></span>
+                                    <div>
+                                        <h4>Server</h4>
+                                        <p>Running</p>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-indicator active"></span>
+                                    <div>
+                                        <h4>Email Service</h4>
+                                        <p>Connected</p>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-indicator warning"></span>
+                                    <div>
+                                        <h4>Storage</h4>
+                                        <p>75% Used</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Page -->
+                    <div class="page" id="page-calendar">
+                        <div class="page-header">
+                            <h2>Calendar & Schedule</h2>
+                        </div>
+
+                        <div class="calendar-container">
+                            <div class="calendar-sidebar">
+                                <div class="calendar-mini">
+                                    <div class="calendar-header">
+                                        <button class="month-nav-btn" onclick="changeMonth(-1)">
+                                            <span class="material-icons">chevron_left</span>
+                                        </button>
+                                        <h3 id="currentMonth">December 2024</h3>
+                                        <button class="month-nav-btn" onclick="changeMonth(1)">
+                                            <span class="material-icons">chevron_right</span>
+                                        </button>
+                                    </div>
+                                    <div class="calendar-grid">
+                                        <div class="calendar-weekdays">
+                                            <div class="weekday">S</div>
+                                            <div class="weekday">M</div>
+                                            <div class="weekday">T</div>
+                                            <div class="weekday">W</div>
+                                            <div class="weekday">T</div>
+                                            <div class="weekday">F</div>
+                                            <div class="weekday">S</div>
+                                        </div>
+                                        <div class="calendar-days" id="calendarDays">
+                                            <!-- Calendar days will be generated by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="upcoming-events">
+                                    <h4>Upcoming Events</h4>
+                                    <div class="event-list">
+                                        <div class="event-item">
+                                            <div class="event-date">Dec 15</div>
+                                            <div class="event-details">
+                                                <p class="event-title">Mathematics Lecture</p>
+                                                <p class="event-time">9:00 AM - 10:30 AM</p>
+                                            </div>
+                                        </div>
+                                        <div class="event-item">
+                                            <div class="event-date">Dec 16</div>
+                                            <div class="event-details">
+                                                <p class="event-title">Physics Lab</p>
+                                                <p class="event-time">11:30 AM - 1:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="event-item">
+                                            <div class="event-date">Dec 25</div>
+                                            <div class="event-details">
+                                                <p class="event-title">Christmas Day</p>
+                                                <p class="event-time">Holiday</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="calendar-main">
+                                <div class="calendar-view">
+                                    <div class="calendar-image-container">
+                                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                                            alt="Calendar Background" class="calendar-bg-image">
+                                        <div class="calendar-overlay">
+                                            <div class="selected-date-info">
+                                                <h2 id="selectedDate">Thursday, December 15</h2>
+                                                <p id="selectedDateEvents">2 events scheduled</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="daily-schedule">
+                                        <h3>Today's Schedule</h3>
+                                        <div class="schedule-timeline">
+                                            <div class="timeline-item">
+                                                <div class="timeline-time">9:00 AM</div>
+                                                <div class="timeline-content">
+                                                    <div class="timeline-dot active"></div>
+                                                    <div class="timeline-details">
+                                                        <h4>Mathematics Lecture</h4>
+                                                        <p>Room 101 • Prof. Kumar</p>
+                                                        <span class="timeline-duration">1.5 hours</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <div class="timeline-time">11:30 AM</div>
+                                                <div class="timeline-content">
+                                                    <div class="timeline-dot"></div>
+                                                    <div class="timeline-details">
+                                                        <h4>Physics Lab</h4>
+                                                        <p>Lab 203 • Dr. Sharma</p>
+                                                        <span class="timeline-duration">1.5 hours</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <div class="timeline-time">2:00 PM</div>
+                                                <div class="timeline-content">
+                                                    <div class="timeline-dot"></div>
+                                                    <div class="timeline-details">
+                                                        <h4>Free Time</h4>
+                                                        <p>Study Hall Available</p>
+                                                        <span class="timeline-duration">2 hours</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Holidays Calendar Page -->
+                    <div class="page" id="page-holidays">
+                        <div class="page-header">
+                            <h2>Holidays & Events Calendar</h2>
+                            <div class="calendar-controls">
+                                <button class="btn-secondary" onclick="changeHolidayMonth(-1)">
+                                    <span class="material-icons">chevron_left</span> Previous
+                                </button>
+                                <button class="btn-secondary" onclick="changeHolidayMonth(1)">
+                                    Next <span class="material-icons">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="holidays-calendar-container">
+                            <div class="holidays-sidebar">
+                                <div class="calendar-mini">
+                                    <div class="calendar-header">
+                                        <button class="month-nav-btn" onclick="changeHolidayMonth(-1)">
+                                            <span class="material-icons">chevron_left</span>
+                                        </button>
+                                        <h3 id="currentHolidayMonth">December 2024</h3>
+                                        <button class="month-nav-btn" onclick="changeHolidayMonth(1)">
+                                            <span class="material-icons">chevron_right</span>
+                                        </button>
+                                    </div>
+                                    <div class="calendar-grid">
+                                        <div class="calendar-weekdays">
+                                            <div class="weekday">S</div>
+                                            <div class="weekday">M</div>
+                                            <div class="weekday">T</div>
+                                            <div class="weekday">W</div>
+                                            <div class="weekday">T</div>
+                                            <div class="weekday">F</div>
+                                            <div class="weekday">S</div>
+                                        </div>
+                                        <div class="calendar-days" id="holidayCalendarDays">
+                                            <!-- Holiday calendar days will be generated by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="upcoming-holidays">
+                                    <h4>Upcoming Holidays</h4>
+                                    <div class="holiday-list">
+                                        <div class="holiday-item-mini">
+                                            <div class="holiday-date-mini">Dec 25</div>
+                                            <div class="holiday-details">
+                                                <p class="holiday-title">Christmas Day</p>
+                                                <p class="holiday-type-text">Public Holiday</p>
+                                            </div>
+                                        </div>
+                                        <div class="holiday-item-mini">
+                                            <div class="holiday-date-mini">Jan 01</div>
+                                            <div class="holiday-details">
+                                                <p class="holiday-title">New Year's Day</p>
+                                                <p class="holiday-type-text">Public Holiday</p>
+                                            </div>
+                                        </div>
+                                        <div class="holiday-item-mini">
+                                            <div class="holiday-date-mini">Jan 26</div>
+                                            <div class="holiday-details">
+                                                <p class="holiday-title">Republic Day</p>
+                                                <p class="holiday-type-text">National Holiday</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="holidays-main">
+                                <div class="holidays-view">
+                                    <div class="holidays-image-container">
+                                        <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                                            alt="Holidays Background" class="holidays-bg-image">
+                                        <div class="holidays-overlay">
+                                            <div class="selected-holiday-info">
+                                                <h2 id="selectedHolidayDate">December 2024</h2>
+                                                <p id="selectedHolidayEvents">4 holidays this month</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="monthly-holidays">
+                                        <h3>This Month's Holidays</h3>
+                                        <div class="holidays-timeline">
+                                            <div class="holiday-timeline-item">
+                                                <div class="holiday-timeline-date">Dec 25</div>
+                                                <div class="holiday-timeline-content">
+                                                    <div class="holiday-timeline-dot christmas"></div>
+                                                    <div class="holiday-timeline-details">
+                                                        <h4>Christmas Day</h4>
+                                                        <p>Public Holiday • Celebration</p>
+                                                        <span class="holiday-timeline-type">Public Holiday</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="holiday-timeline-item">
+                                                <div class="holiday-timeline-date">Jan 01</div>
+                                                <div class="holiday-timeline-content">
+                                                    <div class="holiday-timeline-dot newyear"></div>
+                                                    <div class="holiday-timeline-details">
+                                                        <h4>New Year's Day</h4>
+                                                        <p>Public Holiday • New Beginning</p>
+                                                        <span class="holiday-timeline-type">Public Holiday</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="holiday-timeline-item">
+                                                <div class="holiday-timeline-date">Jan 26</div>
+                                                <div class="holiday-timeline-content">
+                                                    <div class="holiday-timeline-dot national"></div>
+                                                    <div class="holiday-timeline-details">
+                                                        <h4>Republic Day</h4>
+                                                        <p>National Holiday • Patriotic Celebration</p>
+                                                        <span class="holiday-timeline-type">National Holiday</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="superadmin.js"></script>
+</body>
+
+</html>

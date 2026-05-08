@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC - Learning Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=person" />
+    <link rel="stylesheet" href="std.css">
+</head>
+<body>
+    
+    <!-- ==================== DASHBOARD PAGE ==================== -->
+    <div id="dashboardPage" class="page-view active">
+        <div class="app-container" id="appContainer">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <img src="image/logo.png" alt="Logo">
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-page="dashboard">
+                        <span class="material-icons">dashboard</span>
+                        <span>Dashboard</span>
+                    </button>
+
+                    <!-- ACADEMICS Section -->
+                    <div class="nav-section">
+                        <button class="nav-section-header" data-section="academics">
+                            <span class="section-title">ACADEMICS</span>
+                            <span class="material-icons">expand_more</span>
+                        </button>
+                        <div class="nav-section-content" id="section-academics">
+                            <button class="nav-item" data-page="student-profile">
+                                <span class="material-symbols-outlined">person</span>
+                                <span>Student Profile</span>
+                            </button>
+                            <button class="nav-item has-submenu" data-page="fees" data-submenu="submenu-fees">
+                                <span class="material-icons">account_balance_wallet</span>
+                                <span>Fees</span>
+                                <span class="material-icons submenu-arrow">expand_more</span>
+                            </button>
+                            <!-- Fees Submenu -->
+                            <div class="nav-submenu collapsed" id="submenu-fees">
+                                <button class="nav-item nav-subitem" data-page="cultural-fee">
+                                    <span class="material-icons">celebration</span>
+                                    <span>Cultural Fee</span>
+                                </button>
+                            </div>
+                            <button class="nav-item" data-page="faculties">
+                                <span class="material-icons">groups</span>
+                                <span>Faculties</span>
+                            </button>
+                            <button class="nav-item" data-page="class-diary">
+                                <span class="material-icons">book</span>
+                                <span>Class Diary</span>
+                            </button>
+
+                            <button class="nav-item" data-page="timetable">
+                                <span class="material-icons">schedule</span>
+                                <span>Timetable</span>
+                            </button>
+                            <button class="nav-item" data-page="hall-ticket">
+                                <span class="material-icons">badge</span>
+                                <span>Hall Ticket</span>
+                            </button>
+                            <button class="nav-item" data-page="survey">
+                                <span class="material-icons">poll</span>
+                                <span>Survey</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- COMMUNICATION Section -->
+                    <div class="nav-section">
+                        <button class="nav-section-header collapsed" data-section="communication">
+                            <span class="section-title">COMMUNICATION</span>
+                            <span class="material-icons">expand_more</span>
+                        </button>
+                        <div class="nav-section-content collapsed" id="section-communication">
+                            <button class="nav-item" data-page="notice-board">
+                                <span class="material-icons">campaign</span>
+                                <span>Notice Board</span>
+                            </button>
+                            <button class="nav-item" data-page="messages">
+                                <span class="material-icons">message</span>
+                                <span>Message</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUPPORT Section -->
+                    <div class="nav-section">
+                        <button class="nav-section-header collapsed" data-section="support">
+                            <span class="section-title">SUPPORT</span>
+                            <span class="material-icons">expand_more</span>
+                        </button>
+                        <div class="nav-section-content collapsed" id="section-support">
+                            <button class="nav-item" data-page="directory">
+                                <span class="material-icons">contacts</span>
+                                <span>Directory</span>
+                            </button>
+                            <button class="nav-item" data-page="feedback">
+                                <span class="material-icons">feedback</span>
+                                <span>Feedback</span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="main-wrapper">
+                <!-- Header -->
+                <header class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menuToggle">
+                            <span class="material-icons">menu</span>
+                        </button>
+                        <div class="search-box">
+                            <span class="material-icons">search</span>
+                            <input type="text" placeholder="Search">
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn-primary">Class Allocation</button>
+                        <span class="material-icons icon-btn">apps</span>
+                        <span class="material-icons icon-btn">notifications</span>
+                        <div class="user-profile" onclick="navigateToPage('student-profile')">
+                            <div class="avatar">AR</div>
+                            <span class="user-name">Arjun Ravi</span>
+                            <span class="material-icons">expand_more</span>
+                        </div>
+                        <span class="material-icons icon-btn" onclick="handleLogout()">power_settings_new</span>
+                    </div>
+                </header>
+
+                <!-- Pages Container -->
+                <main class="content-area">
+                    <!-- Dashboard Page -->
+                    <div class="page active" id="page-dashboard">
+                        <!-- Stats Cards Row -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon blue">
+                                    👥
+                                </div>
+                                <div class="stat-content">
+                                    <h3>Attendance</h3>
+                                    <div class="stat-value">92%</div>
+                                    <div class="stat-change positive">↗ 2% from last week</div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon orange">
+                                    📋
+                                </div>
+                                <div class="stat-content">
+                                    <h3>Assignments</h3>
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-change">5 pending submissions today</div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon green">
+                                    💰
+                                </div>
+                                <div class="stat-content">
+                                    <h3>Next Fee Due</h3>
+                                    <div class="stat-value">₹12,500</div>
+                                    <div class="stat-change negative">Due in 5 days Oct 15, 2023</div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon purple">
+                                    📚
+                                </div>
+                                <div class="stat-content">
+                                    <h3>Library Books</h3>
+                                    <div class="stat-value">2</div>
+                                    <div class="stat-change">Return by Oct 20, 2023</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Content Grid -->
+                        <div class="main-content-grid">
+                            <!-- Notice Board Highlights -->
+                            <div class="card notice-board">
+                                <div class="card-header">
+                                    <div class="header-with-icon">
+                                         <h3>Notice Board Highlights</h3>
+                                    </div>
+                                    <button class="view-all-btn">View All</button>
+                                </div>
+                                <div class="notice-list">
+                                    <div class="notice-item">
+                                        <div class="notice-date">
+                                            <span class="month">OCT</span>
+                                            <span class="day">10</span>
+                                        </div>
+                                        <div class="notice-content">
+                                            <h4>Annual Sports Meet Registration</h4>
+                                            <p>Students interested in participating in the upcoming sports meet must register by this Friday. Categories include Track & Field...</p>
+                                        </div>
+                                    </div>
+                                    <div class="notice-item">
+                                        <div class="notice-date">
+                                            <span class="month">OCT</span>
+                                            <span class="day">08</span>
+                                        </div>
+                                        <div class="notice-content">
+                                            <h4>Half-Yearly Exam Schedule Revised</h4>
+                                            <p>Please note the changes in the Physics and Chemistry exam dates for Class XII. The updated timetable is available in the Timetable section.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upcoming Classes -->
+                            <div class="card upcoming-classes">
+                                <div class="card-header">
+                                    <div class="header-with-icon">
+                                    <h3>Upcoming Classes</h3>
+                                    </div>
+                                </div>
+                                <div class="class-list">
+                                    <div class="class-item">
+                                        <div class="class-time">
+                                            <span class="time">09:00 - 09:45</span>
+                                            <span class="subject">Tamil</span>
+                                        </div>
+                                        <div class="class-details">
+                                            <span class="room">Room 101 | Mrs. Lakshmi</span>
+                                        </div>
+                                    </div>
+                                    <div class="class-item">
+                                        <div class="class-time">
+                                            <span class="time">10:00 - 10:45</span>
+                                            <span class="subject">English</span>
+                                        </div>
+                                        <div class="class-details">
+                                            <span class="room">Room 102 | Ms. Kavitha</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Content Grid -->
+                        <div class="bottom-content-grid">
+                            <!-- Today's Class Diary -->
+                            <div class="card class-diary">
+                                <div class="card-header">
+                                    <div class="header-with-icon">
+                                        📖 <h3>Today's Class Diary</h3>
+                                    </div>
+                                    <span class="update-time">Updated 2 hours ago</span>
+                                </div>
+                                <div class="diary-grid">
+                                    <div class="diary-item">
+                                        <h4>Mathematics</h4>
+                                        <h5>Period 2</h5>
+                                        <p><strong>Complete Exercise 4.2 | Integration</strong></p>
+                                        <p>Problems 1-10. Submit notebook tomorrow.</p>
+                                    </div>
+                                    <div class="diary-item">
+                                        <h4>Physics</h4>
+                                        <h5>Period 4</h5>
+                                        <p><strong>Read Chapter 5: Magnetism</strong></p>
+                                        <p>Prepare notes for key definitions.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="card quick-actions">
+                                <div class="card-header">
+                                    <h3>Quick Actions</h3>
+                                </div>
+                                <div class="actions-grid">
+                                    <button class="action-btn">
+                                        <span class="action-icon">💳</span>
+                                        <span>Pay Fees</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <span class="action-icon">📄</span>
+                                        <span>Leave Request</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <span class="action-icon">📊</span>
+                                        <span>Report Card</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <span class="action-icon">❓</span>
+                                        <span>Help</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Profile Page -->
+                    <div class="page" id="page-student-profile">
+                        <!-- Profile Header -->
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <img src="image/std.png" alt="Student Avatar">
+                                <div class="status-indicator online"></div>
+                            </div>
+                            <div class="profile-info">
+                                <div class="profile-name-section">
+                                    <h1>Arjun Ravi</h1>
+                                    <span class="enrollment-badge">Enrolled</span>
+                                </div>
+                                <p class="student-details">Student ID: 2023-1247 | Grade 11 - Science Stream</p>
+                                <div class="profile-meta">
+                                    <div class="meta-item">
+                                        <span class="material-icons">school</span>
+                                        <span>Class of 2025</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="material-icons">directions_bus</span>
+                                        <span>Bus Route #7</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="profile-actions">
+                                <button class="btn-secondary">
+                                    
+                                    Report Card
+                                </button>
+                                <button class="btn-primary">
+                                    
+                                    Edit Profile
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Profile Content Grid -->
+                        <div class="profile-content-grid">
+                            <!-- Personal Details -->
+                            <div class="card profile-card">
+                                <div class="card-header">
+                                    <div class="header-with-icon">
+                                        <span class="material-icons">person</span>
+                                        <h3>Personal Details</h3>
+                                    </div>
+                                </div>
+                                <div class="profile-details">
+                                    <div class="detail-row">
+                                        <span class="detail-label">Date of Birth</span>
+                                        <span class="detail-value">Mar 12, 2007</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Gender</span>
+                                        <span class="detail-value">Male</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Blood Group</span>
+                                        <span class="detail-value">B+</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Nationality</span>
+                                        <span class="detail-value">Indian</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Admission Date</span>
+                                        <span class="detail-value">Jun 15, 2019</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Info -->
+                            <div class="card profile-card">
+                                <div class="card-header">
+                                    <div class="header-with-icon">
+                                        <span class="material-icons">contact_mail</span>
+                                        <h3>Contact Info</h3>
+                                    </div>
+                                </div>
+                                <div class="contact-details">
+                                    <div class="contact-item">
+                                        <div class="contact-icon email">
+                                            <span class="material-icons">email</span>
+                                        </div>
+                                        <div class="contact-info">
+                                            <span class="contact-label">School Email</span>
+                                            <span class="contact-value">arjun.r@abc.edu.in</span>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-icon phone">
+                                            <span class="material-icons">phone</span>
+                                        </div>
+                                        <div class="contact-info">
+                                            <span class="contact-label">Home Phone</span>
+                                            <span class="contact-value">+91 98765 43210</span>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-icon address">
+                                            <span class="material-icons">home</span>
+                                        </div>
+                                        <div class="contact-info">
+                                            <span class="contact-label">Home Address</span>
+                                            <span class="contact-value">45 Anna Nagar East,<br>Chennai, Tamil Nadu 600102</span>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item emergency">
+                                        <div class="contact-icon emergency">
+                                            <span class="material-icons">emergency</span>
+                                        </div>
+                                        <div class="contact-info">
+                                            <span class="contact-label">Emergency Contact</span>
+                                            <span class="contact-value">Ravi Kumar (Father)<br>+91 98765 43211</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Academic Overview -->
+                            <div class="card profile-card">
+                                <div class="card-header">
+                                    <div class="header-with-icon">
+                                        <span class="material-icons">school</span>
+                                        <h3>Academic Overview</h3>
+                                    </div>
+                                </div>
+                                <div class="academic-stats">
+                                    <div class="stat-group">
+                                        <div class="academic-stat">
+                                            <span class="stat-label">GPA</span>
+                                            <span class="stat-value gpa">3.8<span class="stat-max">/4.0</span></span>
+                                        </div>
+                                        <div class="academic-stat">
+                                            <span class="stat-label">ATTENDANCE</span>
+                                            <span class="stat-value attendance">96%<span class="stat-status">Present</span></span>
+                                        </div>
+                                    </div>
+                                    <div class="progress-section">
+                                        <div class="progress-item">
+                                            <span class="progress-label">Term 3 Progress</span>
+                                            <span class="progress-percentage">62%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 62%"></div>
+                                        </div>
+                                        <span class="progress-subtitle">Current Academic Year</span>
+                                    </div>
+                                    <div class="academic-details">
+                                        <div class="detail-row">
+                                            <span class="detail-label">Grade Level:</span>
+                                            <span class="detail-value">Grade 11</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label">Curriculum:</span>
+                                            <span class="detail-value">CBSE Science & Math</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label">Homeroom:</span>
+                                            <span class="detail-value">Mrs. Priya (Rm 201)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Parent/Guardian Details -->
+                        <div class="card parent-details">
+                            <div class="card-header">
+                                <div class="header-with-icon">
+                                    <span class="material-icons">family_restroom</span>
+                                    <h3>Parent / Guardian Details</h3>
+                                </div>
+                                <button class="view-all-btn">View All</button>
+                            </div>
+                            <div class="parent-grid">
+                                <div class="parent-card">
+                                    <div class="parent-avatar">
+                                        <img src="image/STAFF.png" alt="Father">
+                                    </div>
+                                    <div class="parent-info">
+                                        <h4>Ravi Kumar</h4>
+                                        <p class="parent-relation">Relationship: Father</p>
+                                        <div class="parent-contact">
+                                            <span class="material-icons">phone</span>
+                                            <span>+91 98765 43211</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="parent-card">
+                                    <div class="parent-avatar">
+                                        <img src="image/STAFF2.png" alt="Mother">
+                                    </div>
+                                    <div class="parent-info">
+                                        <h4>Meera Ravi</h4>
+                                        <p class="parent-relation">Relationship: Mother</p>
+                                        <div class="parent-contact">
+                                            <span class="material-icons">phone</span>
+                                            <span>+91 98765 43212</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notice Board Page -->
+                    <div class="page" id="page-notice-board">
+                        <!-- Notice Board Content -->
+                        <div class="notice-board-content">
+                            <!-- Left Content -->
+                            <div class="notice-main-content">
+                                <!-- Combined Filter Tabs -->
+                                <div class="notice-filters">
+                                    <button class="filter-tab active">All Notices</button>
+                                    <button class="filter-tab urgent"> Urgent</button>
+                                    <button class="filter-tab">Announcements</button>
+                                    <button class="filter-tab">Events</button>
+                                    <button class="filter-tab category"> Academic</button>
+                                    <button class="filter-tab category">Circulars</button>
+                                    <button class="filter-tab category">Transport</button>
+                                </div>
+
+                                <!-- Notice Cards -->
+                                <div class="notice-cards-grid">
+                                    <!-- Urgent Notice -->
+                                    <div class="notice-card urgent">
+                                        <div class="notice-card-header">
+                                            <span class="notice-badge urgent">URGENT</span>
+                                            <span class="notice-date">Oct 12, 2023</span>
+                                        </div>
+                                        <h3>Half-Yearly Exam Schedule Revised</h3>
+                                        <p>Important changes have been made to the Physics and Chemistry exam dates for Class XII. Please check the updated...</p>
+                                        <div class="notice-footer">
+                                            <div class="notice-author">
+                                                <span class="material-icons">account_circle</span>
+                                                <span>Academic Office</span>
+                                            </div>
+                                            <button class="read-more-btn">Read More →</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Event Notice -->
+                                    <div class="notice-card event">
+                                        <div class="notice-card-header">
+                                            <span class="notice-badge event">EVENT</span>
+                                            <span class="notice-date">Oct 10, 2023</span>
+                                        </div>
+                                        <h3>Annual Sports Meet Registration</h3>
+                                        <p>Students interested in participating in the upcoming sports meet must register by this Friday. Categories include Track...</p>
+                                        <div class="notice-footer">
+                                            <div class="notice-author">
+                                                <span class="material-icons">sports</span>
+                                                <span>Sports Dept.</span>
+                                            </div>
+                                            <button class="read-more-btn">Read More →</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Academic Notice -->
+                                    <div class="notice-card academic">
+                                        <div class="notice-card-header">
+                                            <span class="notice-badge academic">ACADEMIC</span>
+                                            <span class="notice-date">Oct 08, 2023</span>
+                                        </div>
+                                        <h3>Library Hours Extended</h3>
+                                        <p>The school library will now remain open until 6:00 PM on weekdays to help students prepare for upcoming exams.</p>
+                                        <div class="notice-footer">
+                                            <div class="notice-author">
+                                                <span class="material-icons">local_library</span>
+                                                <span>Librarian</span>
+                                            </div>
+                                            <button class="read-more-btn">Read More →</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- General Notice -->
+                                    <div class="notice-card general">
+                                        <div class="notice-card-header">
+                                            <span class="notice-badge general">GENERAL</span>
+                                            <span class="notice-date">Oct 05, 2023</span>
+                                        </div>
+                                        <h3>Parent-Teacher Meeting</h3>
+                                        <p>The monthly parent-teacher meeting is scheduled for October 20th, 2023. Slots are now open for booking via the...</p>
+                                        <div class="notice-footer">
+                                            <div class="notice-author">
+                                                <span class="material-icons">groups</span>
+                                                <span>Admin</span>
+                                            </div>
+                                            <button class="read-more-btn">Read More →</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Circular Notice -->
+                                    <div class="notice-card circular">
+                                        <div class="notice-card-header">
+                                            <span class="notice-badge circular">CIRCULAR</span>
+                                            <span class="notice-date">Oct 01, 2023</span>
+                                        </div>
+                                        <h3>Winter Uniform Guidelines</h3>
+                                        <p>Starting November 1st, all students must adhere to the winter uniform code. Blazers are mandatory for morning...</p>
+                                        <div class="notice-footer">
+                                            <div class="notice-author">
+                                                <span class="material-icons">person</span>
+                                                <span>Principal</span>
+                                            </div>
+                                            <button class="read-more-btn">Read More →</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Holiday Notice -->
+                                    <div class="notice-card holiday">
+                                        <div class="notice-card-header">
+                                            <span class="notice-badge holiday">HOLIDAY</span>
+                                            <span class="notice-date">Sep 28, 2023</span>
+                                        </div>
+                                        <h3>Gandhi Jayanti Holiday</h3>
+                                        <p>The school will remain closed on October 2nd in observance of Gandhi Jayanti. Regular classes resume on...</p>
+                                        <div class="notice-footer">
+                                            <div class="notice-author">
+                                                <span class="material-icons">admin_panel_settings</span>
+                                                <span>Admin</span>
+                                            </div>
+                                            <button class="read-more-btn">Read More →</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Transport Notice -->
+                                    <div class="notice-card transport">
+                                        <div class="notice-card-header">
+                                            <span class="notice-badge transport">TRANSPORT</span>
+                                            <span class="notice-date">Oct 03, 2023</span>
+                                        </div>
+                                        <h3>Bus Route Schedule Update</h3>
+                                        <p>Route #7 timing has been revised from November 1st. New pick-up time is 7:30 AM. Please note the updated stops and timings for your area.</p>
+                                        <div class="notice-footer">
+                                            <div class="notice-author">
+                                                <span class="material-icons">directions_bus</span>
+                                                <span>Transport Dept.</span>
+                                            </div>
+                                            <button class="read-more-btn">Read More →</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Sidebar -->
+                            <div class="notice-sidebar">
+                                <!-- Pinned Notices -->
+                                <div class="sidebar-card">
+                                    <div class="sidebar-header">
+                                        <h3>Pinned Notices</h3>
+                                        <span class="material-icons">push_pin</span>
+                                    </div>
+                                    <div class="pinned-notices">
+                                        <div class="pinned-item">
+                                            <div class="pinned-icon urgent">❗</div>
+                                            <div class="pinned-content">
+                                                <h4>Fee Payment Deadline Extended</h4>
+                                                <p>Due to bank holidays, the deadline is now...</p>
+                                            </div>
+                                        </div>
+                                        <div class="pinned-item">
+                                            <div class="pinned-icon academic">🔬</div>
+                                            <div class="pinned-content">
+                                                <h4>Science Lab Safety Protocol</h4>
+                                                <p>All students must read the new safety manual...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Upcoming Events -->
+                                <div class="sidebar-card">
+                                    <div class="sidebar-header">
+                                        <h3>Upcoming Events</h3>
+                                        
+                                    </div>
+                                    <div class="upcoming-events">
+                                        <div class="event-item">
+                                            <div class="event-date">
+                                                <span class="month">OCT</span>
+                                                <span class="day">24</span>
+                                            </div>
+                                            <div class="event-details">
+                                                <h4>Science Fair</h4>
+                                                <p>10:00 AM • Auditorium</p>
+                                            </div>
+                                        </div>
+                                        <div class="event-item">
+                                            <div class="event-date">
+                                                <span class="month">NOV</span>
+                                                <span class="day">02</span>
+                                            </div>
+                                            <div class="event-details">
+                                                <h4>PTM</h4>
+                                                <p>09:00 AM • Class 12A</p>
+                                            </div>
+                                        </div>
+                                        <div class="event-item">
+                                            <div class="event-date">
+                                                <span class="month">NOV</span>
+                                                <span class="day">14</span>
+                                            </div>
+                                            <div class="event-details">
+                                                <h4>Children's Day</h4>
+                                                <p>All Day • School Grounds</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Downloads -->
+                                <div class="sidebar-card">
+                                    <div class="sidebar-header">
+                                        <h3>Quick Downloads</h3>
+                                    </div>
+                                    <div class="download-items">
+                                        <div class="download-item">
+                                            <div class="download-icon pdf">📄</div>
+                                            <div class="download-info">
+                                                <h4>Exam Timetable.pdf</h4>
+                                                <p>1.2 MB • Added yesterday</p>
+                                            </div>
+                                            <button class="download-btn">
+                                                <span class="material-icons">download</span>
+                                            </button>
+                                        </div>
+                                        <div class="download-item">
+                                            <div class="download-icon doc">📘</div>
+                                            <div class="download-info">
+                                                <h4>Project Guidelines.docx</h4>
+                                                <p>890 KB • Added Oct 09</p>
+                                            </div>
+                                            <button class="download-btn">
+                                                <span class="material-icons">download</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Page -->
+                    <div class="page" id="page-calendar">
+                        <div class="calendar-layout">
+                            <!-- Left Sidebar -->
+                            <div class="calendar-sidebar">
+                                <!-- Page Title -->
+                                <div class="calendar-page-title">
+                                    <h1>Calendar & Schedule</h1>
+                                </div>
+
+                                <!-- Mini Calendar -->
+                                <div class="mini-calendar-widget">
+                                    <div class="mini-calendar-header">
+                                        <button class="mini-nav-btn" id="prev-month">
+                                            <span class="material-icons">chevron_left</span>
+                                        </button>
+                                        <h3 class="mini-month-title">December 2024</h3>
+                                        <button class="mini-nav-btn" id="next-month">
+                                            <span class="material-icons">chevron_right</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="mini-calendar-grid">
+                                        <!-- Day Headers -->
+                                        <div class="mini-day-header">S</div>
+                                        <div class="mini-day-header">M</div>
+                                        <div class="mini-day-header">T</div>
+                                        <div class="mini-day-header">W</div>
+                                        <div class="mini-day-header">T</div>
+                                        <div class="mini-day-header">F</div>
+                                        <div class="mini-day-header">S</div>
+
+                                        <!-- Calendar Days -->
+                                        <div class="mini-day-cell empty"></div>
+                                        <div class="mini-day-cell">1</div>
+                                        <div class="mini-day-cell">2</div>
+                                        <div class="mini-day-cell">3</div>
+                                        <div class="mini-day-cell">4</div>
+                                        <div class="mini-day-cell">5</div>
+                                        <div class="mini-day-cell">6</div>
+
+                                        <div class="mini-day-cell">7</div>
+                                        <div class="mini-day-cell">8</div>
+                                        <div class="mini-day-cell">9</div>
+                                        <div class="mini-day-cell">10</div>
+                                        <div class="mini-day-cell">11</div>
+                                        <div class="mini-day-cell">12</div>
+                                        <div class="mini-day-cell">13</div>
+
+                                        <div class="mini-day-cell">14</div>
+                                        <div class="mini-day-cell today">15</div>
+                                        <div class="mini-day-cell">16</div>
+                                        <div class="mini-day-cell">17</div>
+                                        <div class="mini-day-cell">18</div>
+                                        <div class="mini-day-cell">19</div>
+                                        <div class="mini-day-cell">20</div>
+
+                                        <div class="mini-day-cell">21</div>
+                                        <div class="mini-day-cell">22</div>
+                                        <div class="mini-day-cell">23</div>
+                                        <div class="mini-day-cell">24</div>
+                                        <div class="mini-day-cell">25</div>
+                                        <div class="mini-day-cell">26</div>
+                                        <div class="mini-day-cell">27</div>
+
+                                        <div class="mini-day-cell">28</div>
+                                        <div class="mini-day-cell">29</div>
+                                        <div class="mini-day-cell">30</div>
+                                        <div class="mini-day-cell">31</div>
+                                        <div class="mini-day-cell empty"></div>
+                                        <div class="mini-day-cell empty"></div>
+                                        <div class="mini-day-cell empty"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Upcoming Events -->
+                                <div class="upcoming-events">
+                                    <h3>Upcoming Events</h3>
+                                    <div class="event-list">
+                                        <div class="event-item">
+                                            <div class="event-date">
+                                                <span class="event-day">Dec 15</span>
+                                            </div>
+                                            <div class="event-details">
+                                                <h4>Mathematics Lecture</h4>
+                                                <p>9:00 AM - 10:00 AM</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="event-item">
+                                            <div class="event-date">
+                                                <span class="event-day">Dec 16</span>
+                                            </div>
+                                            <div class="event-details">
+                                                <h4>Physics Lab</h4>
+                                                <p>11:30 AM - 1:00 PM</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="event-item">
+                                            <div class="event-date">
+                                                <span class="event-day">Dec 25</span>
+                                            </div>
+                                            <div class="event-details">
+                                                <h4>Christmas Day</h4>
+                                                <p>Holiday</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Main Content -->
+                            <div class="calendar-main-content">
+                                <!-- Hero Banner -->
+                                <div class="calendar-hero-banner">
+                                    <div class="hero-content">
+                                        <h2>Monday, December 16, 2024</h2>
+                                        <p>2 events scheduled</p>
+                                    </div>
+                                </div>
+
+                                <!-- Today's Schedule -->
+                                <div class="todays-schedule">
+                                    <h3>Today's Schedule</h3>
+                                    <div class="schedule-list">
+                                        <div class="schedule-item">
+                                            <div class="schedule-time">
+                                                <span class="time-text">9:00 AM</span>
+                                                <div class="time-indicator blue"></div>
+                                            </div>
+                                            <div class="schedule-content">
+                                                <h4>Mathematics Lecture</h4>
+                                                <p>Room 101 • Prof. Kumar</p>
+                                                <span class="duration">1.5 hours</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="schedule-item">
+                                            <div class="schedule-time">
+                                                <span class="time-text">11:30 AM</span>
+                                                <div class="time-indicator green"></div>
+                                            </div>
+                                            <div class="schedule-content">
+                                                <h4>Physics Lab</h4>
+                                                <p>Lab 203 • Dr. Sharma</p>
+                                                <span class="duration">1.5 hours</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="schedule-item">
+                                            <div class="schedule-time">
+                                                <span class="time-text">2:00 PM</span>
+                                                <div class="time-indicator gray"></div>
+                                            </div>
+                                            <div class="schedule-content">
+                                                <h4>Free Time</h4>
+                                                <p>Study Hall Available</p>
+                                                <span class="duration">2 hours</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fees Page -->
+                    <div class="page" id="page-fees">
+                        <!-- Fees Header -->
+                        <div class="fees-header">
+                            <h1>Fee Management</h1>
+                            <p>Track your academic fees, payments, and due dates</p>
+                        </div>
+
+                        <!-- Fee Summary Cards -->
+                        <div class="fee-summary-grid">
+                            <div class="fee-summary-card total">
+                                <div class="fee-icon">
+                                    🏛️
+                                </div>
+                                <div class="fee-content">
+                                    <h3>Total Annual Fee</h3>
+                                    <div class="fee-amount">₹1,25,000</div>
+                                </div>
+                            </div>
+
+                            <div class="fee-summary-card paid">
+                                <div class="fee-icon">
+                                    ✅
+                                </div>
+                                <div class="fee-content">
+                                    <h3>Amount Paid</h3>
+                                    <div class="fee-amount">₹87,500</div>
+                                </div>
+                            </div>
+
+                            <div class="fee-summary-card pending">
+                                <div class="fee-icon">
+                                    🕐
+                                </div>
+                                <div class="fee-content">
+                                    <h3>Pending Amount</h3>
+                                    <div class="fee-amount">₹37,500</div>
+                                </div>
+                            </div>
+
+                            <div class="fee-summary-card due">
+                                <div class="fee-icon">
+                                    🔺
+                                </div>
+                                <div class="fee-content">
+                                    <h3>Next Due Date</h3>
+                                    <div class="fee-amount">Oct 15, 2023</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fee Details Grid -->
+                        <div class="fee-details-grid">
+                            <!-- Fee Breakdown -->
+                            <div class="card fee-breakdown">
+                                <div class="card-header">
+                                    <h3>Fee Breakdown (Annual)</h3>
+                                </div>
+                                <div class="fee-breakdown-list">
+                                    <div class="fee-item">
+                                        <span class="fee-label">Tuition Fee</span>
+                                        <span class="fee-value">₹75,000</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Laboratory Fee</span>
+                                        <span class="fee-value">₹15,000</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Library Fee</span>
+                                        <span class="fee-value">₹5,000</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Sports Fee</span>
+                                        <span class="fee-value">₹8,000</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Development Fee</span>
+                                        <span class="fee-value">₹12,000</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Transport Fee</span>
+                                        <span class="fee-value">₹10,000</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Cultural Fee</span>
+                                        <span class="fee-value">₹5,000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment History -->
+                            <div class="card payment-history">
+                                <div class="card-header">
+                                    <h3>Payment History</h3>
+                                </div>
+                                <div class="payment-history-list">
+                                    <div class="payment-item">
+                                        <div class="payment-date">
+                                            <span class="date-small">Sep 15, 2023</span>
+                                            <span class="payment-type">Second Installment</span>
+                                        </div>
+                                        <div class="payment-amount paid-status">
+                                            <span class="amount">₹37,500</span>
+                                            <span class="status-badge paid">PAID</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="payment-item">
+                                        <div class="payment-date">
+                                            <span class="date-small">Jun 15, 2023</span>
+                                            <span class="payment-type">First Installment</span>
+                                        </div>
+                                        <div class="payment-amount paid-status">
+                                            <span class="amount">₹50,000</span>
+                                            <span class="status-badge paid">PAID</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="payment-item">
+                                        <div class="payment-date">
+                                            <span class="date-small">Oct 15, 2023</span>
+                                            <span class="payment-type">Third Installment</span>
+                                        </div>
+                                        <div class="payment-amount pending-status">
+                                            <span class="amount">₹37,500</span>
+                                            <div class="pending-actions">
+                                                <span class="status-badge pending">PENDING</span>
+                                                <button class="btn-primary pay-now-btn">Pay Now</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Class Diary Page -->
+                    <div class="page" id="page-class-diary">
+                        <!-- Class Diary Header -->
+                        <div class="class-diary-header">
+                            <div class="diary-navigation">
+                                <button class="nav-btn">
+                                    <span class="material-icons">chevron_left</span>
+                                </button>
+                                <h2>October 12, 2023</h2>
+                                <button class="nav-btn">
+                                    <span class="material-icons">chevron_right</span>
+                                </button>
+                            </div>
+                            <div class="subject-filter">
+                                <select class="filter-select">
+                                    <option>All Subjects</option>
+                                    <option>Physics</option>
+                                    <option>Mathematics</option>
+                                    <option>Chemistry</option>
+                                    <option>Biology</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Class Diary Entries -->
+                        <div class="diary-entries">
+                            <!-- Physics Entry -->
+                            <div class="diary-entry">
+                                <div class="entry-header">
+                                    <div class="subject-info">
+                                        <span class="subject-badge physics">PHYSICS</span>
+                                        <h3>Chapter 4: Thermodynamics</h3>
+                                    </div>
+                                    <div class="entry-meta">
+                                        <span class="entry-date">Oct 12, 2023</span>
+                                        <span class="period">Period 2</span>
+                                    </div>
+                                </div>
+
+                                <div class="entry-content">
+                                    <div class="content-section">
+                                        <h4>TOPICS COVERED</h4>
+                                        <ul class="topics-list">
+                                            <li>First Law of Thermodynamics</li>
+                                            <li>Heat Transfer Mechanisms</li>
+                                            <li>Isothermal and Adiabatic Processes</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="content-section">
+                                        <h4>HOMEWORK</h4>
+                                        <p class="homework-text">Complete exercises 4.1 to 4.5 from textbook. Submit lab report on heat transfer experiment by tomorrow.</p>
+                                    </div>
+
+                                    <div class="content-section">
+                                        <h4>IMPORTANT NOTES</h4>
+                                        <div class="important-note">
+                                            <span class="note-icon">💡</span>
+                                            <p>Formula sheet will be provided for the upcoming test. Focus on numerical problems.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="entry-footer">
+                                    <div class="teacher-info">
+                                        <div class="teacher-avatar">MV</div>
+                                        <span class="teacher-name">Mr.varun</span>
+                                    </div>
+                                    <button class="btn-secondary download-btn">
+                                        <span class="material-icons">download</span>
+                                        Download Notes
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Mathematics Entry -->
+                            <div class="diary-entry">
+                                <div class="entry-header">
+                                    <div class="subject-info">
+                                        <span class="subject-badge mathematics">MATHEMATICS</span>
+                                        <h3>Integration Calculus</h3>
+                                    </div>
+                                    <div class="entry-meta">
+                                        <span class="entry-date">Oct 12, 2023</span>
+                                        <span class="period">Period 3</span>
+                                    </div>
+                                </div>
+
+                                <div class="entry-content">
+                                    <div class="content-section">
+                                        <h4>TOPICS COVERED</h4>
+                                        <ul class="topics-list">
+                                            <li>Integration by Substitution</li>
+                                            <li>Definite Integrals</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="content-section">
+                                        <h4>HOMEWORK</h4>
+                                        <p class="homework-text">Solve problems 1-15 from Exercise 7.2. Review formulas for trigonometric integration.</p>
+                                    </div>
+                                </div>
+
+                                <div class="entry-footer">
+                                    <div class="teacher-info">
+                                        <div class="teacher-avatar">K</div>
+                                        <span class="teacher-name">Mrs.Kavitha</span>
+                                    </div>
+                                    <button class="btn-secondary download-btn">
+                                        <span class="material-icons">download</span>
+                                        Download Notes
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assignment Page -->
+                    <div class="page" id="page-assignment">
+                        <div class="page-header">
+                            <h2> Assignments</h2>
+                            <button class="btn-primary">+ New Assignment</button>
+                        </div>
+                        <div class="assignment-filters">
+                            <select class="filter-select">
+                                <option>All Subjects</option>
+                                <option>Mathematics</option>
+                                <option>Physics</option>
+                                <option>Chemistry</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Status</option>
+                                <option>Pending</option>
+                                <option>Submitted</option>
+                                <option>Overdue</option>
+                            </select>
+                        </div>
+                        <div class="assignments-grid">
+                            <div class="assignment-card pending">
+                                <div class="assignment-header">
+                                    <span class="subject-tag math">MATHEMATICS</span>
+                                    <span class="due-date">Due: Oct 20, 2023</span>
+                                </div>
+                                <h3>Integration Problems Set 4</h3>
+                                <p>Complete exercises 4.1 to 4.15 from Chapter 7. Show all working steps.</p>
+                                <div class="assignment-footer">
+                                    <span class="status-badge pending">PENDING</span>
+                                    <button class="btn-primary">Submit</button>
+                                </div>
+                            </div>
+                            <div class="assignment-card submitted">
+                                <div class="assignment-header">
+                                    <span class="subject-tag physics">PHYSICS</span>
+                                    <span class="due-date">Due: Oct 18, 2023</span>
+                                </div>
+                                <h3>Thermodynamics Lab Report</h3>
+                                <p>Submit detailed analysis of heat transfer experiment conducted in class.</p>
+                                <div class="assignment-footer">
+                                    <span class="status-badge submitted">SUBMITTED</span>
+                                    <button class="btn-secondary">View</button>
+                                </div>
+                            </div>
+
+                            <div class="assignment-card submitted">
+                                <div class="assignment-header">
+                                    <span class="subject-tag physics">PHYSICS</span>
+                                    <span class="due-date">Due: Oct 18, 2023</span>
+                                </div>
+                                <h3>Algebraic equations</h3>
+                                <p>Write the equations from page no:205-257.</p>
+                                <div class="assignment-footer">
+                                    <span class="status-badge submitted">SUBMITTED</span>
+                                    <button class="btn-secondary">View</button>
+                                </div>
+                            </div>
+
+                            <div class="assignment-card submitted">
+                                <div class="assignment-header">
+                                    <span class="subject-tag physics">PHYSICS</span>
+                                    <span class="due-date">Due: Oct 18, 2023</span>
+                                </div>
+                                <h3>History TimeChart  Report</h3>
+                                <p>Submit detailed analysis of TimeLine Chart in the year 1890-1920.</p>
+                                <div class="assignment-footer">
+                                    <span class="status-badge submitted">SUBMITTED</span>
+                                    <button class="btn-secondary">View</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Faculties Page -->
+                    <div class="page" id="page-faculties">
+                        <div class="page-header">
+                            <h2 ></h2> Faculty Directory</h2>
+                            <div class="search-input-wrapper">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="Search faculty...">
+                            </div>
+                        </div>
+                        <div class="faculty-grid">
+                            <div class="faculty-card">
+                                <div class="faculty-avatar">
+                                    <img src="image/STAFF.png" alt="Faculty">
+                                </div>
+                                <div class="faculty-info">
+                                    <h3>Dr. Rajesh Kumar</h3>
+                                    <p class="faculty-designation">Physics</p>
+                                    <p class="faculty-department">Science</p>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">email</span>
+                                        <span>rajesh.k@abc.edu.in</span>
+                                    </div>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">phone</span>
+                                        <span>+91 98765 43210</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card">
+                                <div class="faculty-avatar">
+                                    <img src="image/STAFF2.png" alt="Faculty">
+                                </div>
+                                <div class="faculty-info">
+                                    <h3>Mrs. Priya </h3>
+                                    <p class="faculty-designation">Moral Science</p>
+                                    <p class="faculty-department">General</p>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">email</span>
+                                        <span>priya.s@abc.edu.in</span>
+                                    </div>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">phone</span>
+                                        <span>+91 98765 43211</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                              <div class="faculty-card">
+                                <div class="faculty-avatar">
+                                    <img src="image/STAFF.png" alt="Faculty">
+                                </div>
+                                <div class="faculty-info">
+                                    <h3>Mr.MohanRaj</h3>
+                                    <p class="faculty-designation">English</p>
+                                    <p class="faculty-department">English</p>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">email</span>
+                                        <span>Mohanraj.s@abc.edu.in</span>
+                                    </div>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">phone</span>
+                                        <span>+91 98765 43211</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faculty-card">
+                                <div class="faculty-avatar">
+                                    <img src="image/STAFF2.png" alt="Faculty">
+                                </div>
+                                <div class="faculty-info">
+                                    <h3>Mrs.Kavitha</h3>
+                                    <p class="faculty-designation">Tamil</p>
+                                    <p class="faculty-department">Tamil</p>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">email</span>
+                                        <span>Kavitha.s@abc.edu.in</span>
+                                    </div>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">phone</span>
+                                        <span>+91 98765 43211</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faculty-card">
+                                <div class="faculty-avatar">
+                                    <img src="image/STAFF.png" alt="Faculty">
+                                </div>
+                                <div class="faculty-info">
+                                    <h3>Mr.Varun</h3>
+                                    <p class="faculty-designation">Biology</p>
+                                    <p class="faculty-department">Science</p>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">email</span>
+                                        <span>Varun.s@abc.edu.in</span>
+                                    </div>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">phone</span>
+                                        <span>+91 98765 43211</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faculty-card">
+                                <div class="faculty-avatar">
+                                    <img src="image/STAFF2.png" alt="Faculty">
+                                </div>
+                                <div class="faculty-info">
+                                    <h3>Mrs. Aruna</h3>
+                                    <p class="faculty-designation">History</p>
+                                    <p class="faculty-department">SocialScience </p>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">email</span>
+                                        <span>aruna.s@abc.edu.in</span>
+                                    </div>
+                                    <div class="faculty-contact">
+                                        <span class="material-icons">phone</span>
+                                        <span>+91 98765 43211</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Library Page -->
+                    <div class="page" id="page-library">
+                        <div class="page-header">
+                            <h2>Library Management</h2>
+                            
+                        </div>
+                        <div class="library-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon blue">📖</div>
+                                <div class="stat-content">
+                                    <h3>Books Issued</h3>
+                                    <div class="stat-value">2</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon orange">⏰</div>
+                                <div class="stat-content">
+                                    <h3>Due Soon</h3>
+                                    <div class="stat-value">1</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon green">✅</div>
+                                <div class="stat-content">
+                                    <h3>Available</h3>
+                                    <div class="stat-value">5,247</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="library-books">
+                            <div class="book-card">
+                                <div class="book-info">
+                                    <h3>Advanced Physics Concepts</h3>
+                                    <p>Author: Dr. H.C. Verma</p>
+                                    <p>ISBN: 978-8177091878</p>
+                                </div>
+                                <div class="book-status">
+                                    <span class="status-badge issued">ISSUED</span>
+                                    <span class="due-date">Due: Oct 20, 2023</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timetable Page -->
+                    <div class="page" id="page-timetable">
+                        <div class="timetable-header">
+                            <div class="week-navigation">
+                            
+                                <h2>TIME TABLE</h2>
+                            
+                            </div>
+                        </div>
+
+                        <div class="weekly-timetable">
+                            <div class="timetable-container">
+                                <!-- Header Row -->
+                                <div class="timetable-header-row">
+                                    <div class="time-header">Time</div>
+                                    <div class="day-header">Monday</div>
+                                    <div class="day-header">Tuesday</div>
+                                    <div class="day-header">Wednesday</div>
+                                    <div class="day-header">Thursday</div>
+                                    <div class="day-header">Friday</div>
+                                </div>
+
+                                <!-- Time Slots -->
+                                <div class="timetable-row">
+                                    <div class="time-cell">09:00 - 09:45</div>
+                                    <div class="subject-cell tamil">
+                                        <div class="subject-name">Tamil</div>
+                                        <div class="teacher-name">Mrs. Lakshmi</div>
+                                        <div class="room-number">Room 101</div>
+                                    </div>
+                                    <div class="subject-cell mathematics">
+                                        <div class="subject-name">Mathematics</div>
+                                        <div class="teacher-name">Mr. Rajesh</div>
+                                        <div class="room-number">Room 205</div>
+                                    </div>
+                                    <div class="subject-cell physics">
+                                        <div class="subject-name">Physics</div>
+                                        <div class="teacher-name">Dr. Suresh</div>
+                                        <div class="room-number">Lab 301</div>
+                                    </div>
+                                    <div class="subject-cell biology">
+                                        <div class="subject-name">Biology</div>
+                                        <div class="teacher-name">Mrs. Priya</div>
+                                        <div class="room-number">Lab 302</div>
+                                    </div>
+                                    <div class="subject-cell science">
+                                        <div class="subject-name">Science</div>
+                                        <div class="teacher-name">Mr. Venkat</div>
+                                        <div class="room-number">Lab 303</div>
+                                    </div>
+                                </div>
+
+                                <div class="timetable-row">
+                                    <div class="time-cell">9:45 - 10:30</div>
+                                    <div class="subject-cell english">
+                                        <div class="subject-name">English</div>
+                                        <div class="teacher-name">Ms. Kavitha</div>
+                                        <div class="room-number">Room 102</div>
+                                    </div>
+                                    <div class="subject-cell social">
+                                        <div class="subject-name">Social Science</div>
+                                        <div class="teacher-name">Mr. Ramesh</div>
+                                        <div class="room-number">Room 203</div>
+                                    </div>
+                                    <div class="subject-cell history">
+                                        <div class="subject-name">History</div>
+                                        <div class="teacher-name">Mrs. Meera</div>
+                                        <div class="room-number">Room 104</div>
+                                    </div>
+                                    <div class="subject-cell mathematics">
+                                        <div class="subject-name">Mathematics</div>
+                                        <div class="teacher-name">Mr. Rajesh</div>
+                                        <div class="room-number">Room 205</div>
+                                    </div>
+                                    <div class="subject-cell geography">
+                                        <div class="subject-name">Geography</div>
+                                        <div class="teacher-name">Mrs. Sita</div>
+                                        <div class="room-number">Room 106</div>
+                                    </div>
+                                </div>
+                                <div class="timetable-row">
+                                    <div class="time-cell">11:00 - 11.45</div>
+                                    <div class="subject-cell mathematics">
+                                        <div class="subject-name">Mathematics</div>
+                                        <div class="teacher-name">Mr. Rajesh</div>
+                                        <div class="room-number">Room 205</div>
+                                    </div>
+                                    <div class="subject-cell physics">
+                                        <div class="subject-name">Physics</div>
+                                        <div class="teacher-name">Dr. Suresh</div>
+                                        <div class="room-number">Lab 301</div>
+                                    </div>
+                                    <div class="subject-cell moral-science">
+                                        <div class="subject-name">Moral Science</div>
+                                        <div class="teacher-name">Mrs. Geetha</div>
+                                        <div class="room-number">Room 107</div>
+                                    </div>
+                                    <div class="subject-cell tamil">
+                                        <div class="subject-name">Tamil</div>
+                                        <div class="teacher-name">Mrs. Lakshmi</div>
+                                        <div class="room-number">Room 101</div>
+                                    </div>
+                                    <div class="subject-cell biology">
+                                        <div class="subject-name">Biology</div>
+                                        <div class="teacher-name">Mrs. Priya</div>
+                                        <div class="room-number">Lab 302</div>
+                                    </div>
+                                </div>
+                                <div class="timetable-row">
+                                    <div class="time-cell">11:45 - 12:30</div>
+                                    <div class="subject-cell english">
+                                        <div class="subject-name">English</div>
+                                        <div class="teacher-name">Ms. Kavitha</div>
+                                        <div class="room-number">Room 102</div>
+                                    </div>
+                                    <div class="subject-cell social">
+                                        <div class="subject-name">Social Science</div>
+                                        <div class="teacher-name">Mr. Ramesh</div>
+                                        <div class="room-number">Room 203</div>
+                                    </div>
+                                    <div class="subject-cell history">
+                                        <div class="subject-name">History</div>
+                                        <div class="teacher-name">Mrs. Meera</div>
+                                        <div class="room-number">Room 104</div>
+                                    </div>
+                                    <div class="subject-cell mathematics">
+                                        <div class="subject-name">Mathematics</div>
+                                        <div class="teacher-name">Mr. Rajesh</div>
+                                        <div class="room-number">Room 205</div>
+                                    </div>
+                                    <div class="subject-cell geography">
+                                        <div class="subject-name">Geography</div>
+                                        <div class="teacher-name">Mrs. Sita</div>
+                                        <div class="room-number">Room 106</div>
+                                    </div>
+                                </div>
+
+                                <div class="timetable-row">
+                                    <div class="time-cell">12:30 - 13:30</div>
+                                    <div class="break-cell">Lunch Break</div>
+                                    <div class="break-cell">Lunch Break</div>
+                                    <div class="break-cell">Lunch Break</div>
+                                    <div class="break-cell">Lunch Break</div>
+                                    <div class="break-cell">Lunch Break</div>
+                                </div>
+
+                                <div class="timetable-row">
+                                    <div class="time-cell">13:30 - 14:15</div>
+                                    <div class="subject-cell science">
+                                        <div class="subject-name">Science</div>
+                                        <div class="teacher-name">Mr. Venkat</div>
+                                        <div class="room-number">Lab 303</div>
+                                    </div>
+                                    <div class="subject-cell english">
+                                        <div class="subject-name">English</div>
+                                        <div class="teacher-name">Ms. Kavitha</div>
+                                        <div class="room-number">Room 102</div>
+                                    </div>
+                                    <div class="subject-cell geography">
+                                        <div class="subject-name">Geography</div>
+                                        <div class="teacher-name">Mrs. Sita</div>
+                                        <div class="room-number">Room 106</div>
+                                    </div>
+                                    <div class="subject-cell social">
+                                        <div class="subject-name">Social Science</div>
+                                        <div class="teacher-name">Mr. Ramesh</div>
+                                        <div class="room-number">Room 203</div>
+                                    </div>
+                                    <div class="subject-cell mathematics">
+                                        <div class="subject-name">Mathematics</div>
+                                        <div class="teacher-name">Mr. Rajesh</div>
+                                        <div class="room-number">Room 205</div>
+                                    </div>
+                                </div>
+
+                                <div class="timetable-row">
+                                    <div class="time-cell">14:15 - 15:30</div>
+                                    <div class="subject-cell history">
+                                        <div class="subject-name">History</div>
+                                        <div class="teacher-name">Mrs. Meera</div>
+                                        <div class="room-number">Room 104</div>
+                                    </div>
+                                    <div class="subject-cell biology">
+                                        <div class="subject-name">Biology</div>
+                                        <div class="teacher-name">Mrs. Priya</div>
+                                        <div class="room-number">Lab 302</div>
+                                    </div>
+                                    <div class="subject-cell tamil">
+                                        <div class="subject-name">Tamil</div>
+                                        <div class="teacher-name">Mrs. Lakshmi</div>
+                                        <div class="room-number">Room 101</div>
+                                    </div>
+                                    <div class="subject-cell physics">
+                                        <div class="subject-name">Physics</div>
+                                        <div class="teacher-name">Dr. Suresh</div>
+                                        <div class="room-number">Lab 301</div>
+                                    </div>
+                                    <div class="subject-cell moral-science">
+                                        <div class="subject-name">Moral Science</div>
+                                        <div class="teacher-name">Mrs. Geetha</div>
+                                        <div class="room-number">Room 107</div>
+                                    </div>
+                                </div>
+
+                                <div class="timetable-row">
+                                    <div class="time-cell">15:30 - 16:00</div>
+                                    <div class="subject-cell physical-education">
+                                        <div class="subject-name">Physical Education</div>
+                                        <div class="teacher-name">Mr. Arun</div>
+                                        <div class="room-number">Playground</div>
+                                    </div>
+                                    <div class="subject-cell library">
+                                        <div class="subject-name">Library Period</div>
+                                        <div class="teacher-name">Mrs. Radha</div>
+                                        <div class="room-number">Library</div>
+                                    </div>
+                                    <div class="subject-cell art">
+                                        <div class="subject-name">Art & Craft</div>
+                                        <div class="teacher-name">Ms. Deepa</div>
+                                        <div class="room-number">Art Room</div>
+                                    </div>
+                                    <div class="subject-cell music">
+                                        <div class="subject-name">Music</div>
+                                        <div class="teacher-name">Mr. Karthik</div>
+                                        <div class="room-number">Music Room</div>
+                                    </div>
+                                    <div class="subject-cell study-hall">
+                                        <div class="subject-name">Study Hall</div>
+                                        <div class="teacher-name">Mrs. Lakshmi</div>
+                                        <div class="room-number">Room 101</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Page -->
+                    <div class="page" id="page-messages">
+                        <div class="messages-header">
+                            <h2>All Messages</h2>
+                            <p>View and manage all circulars and communications.</p>
+                        </div>
+                        
+                        <div class="messages-search">
+                            <div class="search-input-container">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="Search Messages...">
+                            </div>
+                        </div>
+
+                        <div class="messages-container">
+                            <div class="message-item">
+                                <div class="message-avatar">A</div>
+                                <div class="message-content">
+                                    <div class="message-sender">ABC OFFICIAL</div>
+                                    <div class="message-subject">CircularNO:Annual Examination Apr/Mar - Reg</div>
+                                </div>
+                                <div class="message-meta">
+                                    <div class="message-date">Nov 20</div>
+                                    <div class="message-time">a month ago</div>
+                                </div>
+                            </div>
+
+                            <div class="message-item">
+                                <div class="message-avatar">A</div>
+                                <div class="message-content">
+                                    <div class="message-sender">ABC OFFICIAL</div>
+                                    <div class="message-subject">CircularNO:Annual Examination Apr/Mar - Reg</div>
+                                </div>
+                                <div class="message-meta">
+                                    <div class="message-date">Nov 20</div>
+                                    <div class="message-time">a month ago</div>
+                                </div>
+                            </div>
+
+                            <div class="message-item">
+                                <div class="message-avatar">A</div>
+                                <div class="message-content">
+                                    <div class="message-sender">ABC OFFICIAL</div>
+                                    <div class="message-subject">CircularNO:Annual Examination Apr/Mar - Reg</div>
+                                </div>
+                                <div class="message-meta">
+                                    <div class="message-date">Nov 20</div>
+                                    <div class="message-time">a month ago</div>
+                                </div>
+                            </div>
+
+                            <div class="message-item">
+                                <div class="message-avatar">A</div>
+                                <div class="message-content">
+                                    <div class="message-sender">ABC OFFICIAL</div>
+                                    <div class="message-subject">CircularNO:Annual Examination Apr/Mar - Reg</div>
+                                </div>
+                                <div class="message-meta">
+                                    <div class="message-date">Nov 20</div>
+                                    <div class="message-time">a month ago</div>
+                                </div>
+                            </div>
+
+                            <div class="message-item">
+                                <div class="message-avatar">A</div>
+                                <div class="message-content">
+                                    <div class="message-sender">ABC OFFICIAL</div>
+                                    <div class="message-subject">CircularNO:Annual Examination Apr/Mar - Reg</div>
+                                </div>
+                                <div class="message-meta">
+                                    <div class="message-date">Nov 20</div>
+                                    <div class="message-time">a month ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Directory Page -->
+                    <div class="page" id="page-directory">
+                        <div class="page-header">
+                            <h2> School Directory</h2>
+                            <div class="search-input-wrapper">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="Search contacts...">
+                            </div>
+                        </div>
+                        <div class="directory-sections">
+                            <div class="directory-section">
+                                <h3>Administration</h3>
+                                <div class="contact-list">
+                                    <div class="contact-item">
+                                        <div class="contact-info">
+                                            <h4>Principal's Office</h4>
+                                            <p>+91 11 2345 6789</p>
+                                        </div>
+                                        <button class="btn-secondary">Call</button>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-info">
+                                            <h4>Admission Office</h4>
+                                            <p>+91 11 2345 6790</p>
+                                        </div>
+                                        <button class="btn-secondary">Call</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="directory-section">
+                                <h3>Emergency Contacts</h3>
+                                <div class="contact-list">
+                                    <div class="contact-item emergency">
+                                        <div class="contact-info">
+                                            <h4>Medical Emergency</h4>
+                                            <p>+91 11 2345 6791</p>
+                                        </div>
+                                        <button class="btn-primary">Call</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Page -->
+                    <div class="page" id="page-feedback">
+                        <div class="page-header">
+                            <h2>Feedback & Suggestions</h2>
+                        </div>
+                        <div class="feedback-container">
+                            <div class="feedback-form">
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select class="form-select">
+                                        <option>Academic</option>
+                                        <option>Infrastructure</option>
+                                        <option>Teaching</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Subject</label>
+                                    <input type="text" class="form-input" placeholder="Brief subject line">
+                                </div>
+                                <div class="form-group">
+                                    <label>Message</label>
+                                    <textarea class="form-textarea" rows="5" placeholder="Your feedback or suggestion..."></textarea>
+                                </div>
+                                <button class="btn-primary">Submit Feedback</button>
+                            </div>
+                            <div class="feedback-history">
+                                <h3>Previous Feedback</h3>
+                                <div class="feedback-item">
+                                    <div class="feedback-header">
+                                        <span class="feedback-category">Academic</span>
+                                        <span class="feedback-date">Oct 10, 2023</span>
+                                    </div>
+                                    <h4>Library Hours Extension</h4>
+                                    <p>Suggestion to extend library hours during exam period.</p>
+                                    <span class="status-badge resolved">RESOLVED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cultural Fee Page -->
+                    <div class="page" id="page-cultural-fee">
+                        <div class="fees-header">
+                            <h1>Cultural Fee</h1>
+                            <p>Details of cultural activities fee for the academic year 2023-24</p>
+                        </div>
+
+                        <!-- Cultural Fee Summary Cards -->
+                        <div class="fee-summary-grid">
+                            <div class="fee-summary-card total">
+                                <div class="fee-icon">🎭</div>
+                                <div class="fee-content">
+                                    <h3>Total Cultural Fee</h3>
+                                    <div class="fee-amount">₹5,000</div>
+                                </div>
+                            </div>
+                            <div class="fee-summary-card paid">
+                                <div class="fee-icon">✅</div>
+                                <div class="fee-content">
+                                    <h3>Amount Paid</h3>
+                                    <div class="fee-amount">₹5,000</div>
+                                </div>
+                            </div>
+                            <div class="fee-summary-card pending">
+                                <div class="fee-icon">🕐</div>
+                                <div class="fee-content">
+                                    <h3>Pending Amount</h3>
+                                    <div class="fee-amount">₹0</div>
+                                </div>
+                            </div>
+                            <div class="fee-summary-card due">
+                                <div class="fee-icon">📅</div>
+                                <div class="fee-content">
+                                    <h3>Paid On</h3>
+                                    <div class="fee-amount">Jun 15, 2023</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cultural Fee Details -->
+                        <div class="fee-details-grid">
+                            <!-- Cultural Fee Breakdown -->
+                            <div class="card fee-breakdown">
+                                <div class="card-header">
+                                    <h3>Cultural Fee Breakdown</h3>
+                                </div>
+                                <div class="fee-breakdown-list">
+                                    <div class="fee-item">
+                                        <span class="fee-label">Annual Day Celebration</span>
+                                        <span class="fee-value">₹1,500</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Music & Dance Programs</span>
+                                        <span class="fee-value">₹1,000</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Art & Craft Activities</span>
+                                        <span class="fee-value">₹800</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Drama & Theatre</span>
+                                        <span class="fee-value">₹700</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span class="fee-label">Inter-School Cultural Events</span>
+                                        <span class="fee-value">₹1,000</span>
+                                    </div>
+                                    <div class="fee-item" style="border-top: 2px solid #e2e8f0; margin-top: 8px; padding-top: 12px; font-weight: 600;">
+                                        <span class="fee-label">Total</span>
+                                        <span class="fee-value">₹5,000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cultural Events Info -->
+                            <div class="card payment-history">
+                                <div class="card-header">
+                                    <h3>Upcoming Cultural Events</h3>
+                                </div>
+                                <div class="payment-history-list">
+                                    <div class="payment-item">
+                                        <div class="payment-date">
+                                            <span class="date-small">Nov 14, 2023</span>
+                                            <span class="payment-type">Children's Day Cultural Show</span>
+                                        </div>
+                                        <div class="payment-amount paid-status">
+                                            <span class="status-badge paid">UPCOMING</span>
+                                        </div>
+                                    </div>
+                                    <div class="payment-item">
+                                        <div class="payment-date">
+                                            <span class="date-small">Dec 20, 2023</span>
+                                            <span class="payment-type">Annual Day Celebration</span>
+                                        </div>
+                                        <div class="payment-amount paid-status">
+                                            <span class="status-badge paid">UPCOMING</span>
+                                        </div>
+                                    </div>
+                                    <div class="payment-item">
+                                        <div class="payment-date">
+                                            <span class="date-small">Jan 26, 2024</span>
+                                            <span class="payment-type">Republic Day Cultural Program</span>
+                                        </div>
+                                        <div class="payment-amount paid-status">
+                                            <span class="status-badge paid">UPCOMING</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hall Ticket Page -->
+                    <div class="page" id="page-hall-ticket">
+                        <!-- Action bar -->
+                        <div class="ht-action-bar">
+                            <button class="btn-primary" onclick="downloadHallTicket()">
+                                <span class="material-icons">download</span> Download PDF
+                            </button>
+                            <button class="btn-secondary" onclick="shareHallTicket('whatsapp')">
+                                <span class="material-icons">share</span> Share via WhatsApp
+                            </button>
+                            <button class="btn-secondary" onclick="shareHallTicket('email')">
+                                <span class="material-icons">email</span> Share via Email
+                            </button>
+                        </div>
+
+                        <!-- Hall Ticket Card -->
+                        <div class="hall-ticket-card" id="hallTicketCard">
+
+                            <!-- School Header -->
+                            <div class="ht-school-header">
+                                <img src="image/logo.png" alt="School Logo" class="ht-logo">
+                                <div class="ht-school-info">
+                                    <h2>ABC Higher Secondary School</h2>
+                                    <p>Affiliated to State Board of Education</p>
+                                    <p>123, School Street, City - 600001</p>
+                                </div>
+                            </div>
+
+                            <!-- Title Bar -->
+                            <div class="ht-title-bar">
+                                <span>HALL TICKET</span>
+                                <span id="ht-preview-exam">Half-Yearly Examination 2023</span>
+                            </div>
+
+                            <!-- Student Details + Photo -->
+                            <div class="ht-body">
+                                <div class="ht-details">
+                                    <div class="ht-detail-row">
+                                        <span class="ht-label">Student Name</span>
+                                        <span class="ht-value" id="ht-preview-name">Arun Kumar</span>
+                                    </div>
+                                    <div class="ht-detail-row">
+                                        <span class="ht-label">Class / Section</span>
+                                        <span class="ht-value" id="ht-preview-class">X - A</span>
+                                    </div>
+                                    <div class="ht-detail-row">
+                                        <span class="ht-label">Roll Number</span>
+                                        <span class="ht-value" id="ht-preview-roll">2023-001</span>
+                                    </div>
+                                    <div class="ht-detail-row">
+                                        <span class="ht-label">Register Number</span>
+                                        <span class="ht-value">REG-2023-XA-001</span>
+                                    </div>
+                                    <div class="ht-detail-row">
+                                        <span class="ht-label">Academic Year</span>
+                                        <span class="ht-value">2023 - 2024</span>
+                                    </div>
+                                </div>
+                                <div class="ht-photo-box">
+                                    <img id="ht-preview-photo" src="image/std.png" alt="Student Photo">
+                                    <p>Student Photo</p>
+                                </div>
+                            </div>
+
+                            <hr class="ht-divider">
+
+                            <!-- Exam Schedule -->
+                            <div class="ht-schedule">
+                                <h4>EXAMINATION SCHEDULE</h4>
+                                <table class="ht-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Day</th>
+                                            <th>Subject</th>
+                                            <th>Time</th>
+                                            <th>Venue</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>15 Oct 2023</td><td>Sunday</td><td>Mathematics</td><td>10:00 AM – 1:00 PM</td><td>Hall A</td></tr>
+                                        <tr><td>17 Oct 2023</td><td>Tuesday</td><td>Physics</td><td>10:00 AM – 1:00 PM</td><td>Hall B</td></tr>
+                                        <tr><td>19 Oct 2023</td><td>Thursday</td><td>Chemistry</td><td>10:00 AM – 1:00 PM</td><td>Hall A</td></tr>
+                                        <tr><td>21 Oct 2023</td><td>Saturday</td><td>English</td><td>10:00 AM – 12:00 PM</td><td>Hall C</td></tr>
+                                        <tr><td>23 Oct 2023</td><td>Monday</td><td>Tamil</td><td>10:00 AM – 12:00 PM</td><td>Hall C</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <hr class="ht-divider">
+
+                            <!-- Instructions -->
+                            <div class="ht-instructions">
+                                <h4>INSTRUCTIONS TO CANDIDATES</h4>
+                                <ol>
+                                    <li>Candidates must carry this hall ticket to the examination hall.</li>
+                                    <li>Report to the examination hall 15 minutes before the scheduled time.</li>
+                                    <li>Mobile phones and electronic devices are strictly prohibited.</li>
+                                    <li>This hall ticket is valid only with the school seal and signature.</li>
+                                </ol>
+                            </div>
+
+                            <hr class="ht-divider">
+
+                            <!-- Signatures -->
+                            <div class="ht-signatures">
+                                <div class="ht-sign-box">
+                                    <div class="ht-sign-line"></div>
+                                    <p>Student Signature</p>
+                                </div>
+                                <div class="ht-sign-box">
+                                    <div class="ht-sign-line"></div>
+                                    <p>Class Teacher</p>
+                                </div>
+                                <div class="ht-sign-box">
+                                    <div class="ht-sign-line"></div>
+                                    <p>Principal</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Survey Page -->
+                    <div class="page" id="page-survey">
+                        <div class="survey-wrapper">
+
+                            <!-- Survey Card -->
+                            <div class="survey-form-panel card" id="surveyFormPanel">
+                                <div class="card-header">
+                                    <div class="header-with-icon">
+                                        <span class="material-icons">poll</span>
+                                        <h3>Parent Consent Survey</h3>
+                                    </div>
+                                    <span class="survey-meta">Field Visit 2023-24</span>
+                                </div>
+                                <p class="survey-intro">Please respond to the question below. Your response will be recorded.</p>
+
+                                <!-- Single Question -->
+                                <div class="survey-question answered-check" id="surveyQuestion">
+                                    <div class="q-number">Q1</div>
+                                    <div class="q-body">
+                                        <p class="q-text">Do you allow your child to participate in the upcoming School Field Visit to <strong>Mahabalipuram</strong> scheduled on <strong>Nov 18, 2023</strong>?</p>
+                                        <div class="q-options">
+                                            <button class="q-btn yes" id="surveyYesBtn" onclick="selectSurveyAnswer('yes')">
+                                                <span class="material-icons">thumb_up</span> Yes, I Allow
+                                            </button>
+                                            <button class="q-btn no" id="surveyNoBtn" onclick="selectSurveyAnswer('no')">
+                                                <span class="material-icons">thumb_down</span> No, I Don't Allow
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="btn-primary survey-submit-btn" id="surveySubmitBtn" onclick="submitSurvey()" disabled>
+                                    <span class="material-icons">send</span> Submit Response
+                                </button>
+                            </div>
+
+                            <!-- Results — shown below after submit -->
+                            <div class="survey-results-panel card" id="surveyResultsPanel" style="display:none;">
+                                <div class="card-header">
+                                    <div class="header-with-icon">
+                                        <span class="material-icons">bar_chart</span>
+                                        <h3>Survey Results</h3>
+                                    </div>
+                                    <span class="survey-meta" id="surveyTotalResponses">89 Responses</span>
+                                </div>
+                                <p class="survey-intro">Here's how parents responded to the field visit consent.</p>
+
+                                <div class="survey-result-single" id="surveyResultSingle">
+                                    <!-- injected by JS -->
+                                </div>
+
+                                <div class="survey-thank-you">
+                                    <span class="material-icons">check_circle</span>
+                                    <p>Your response has been recorded. Thank you!</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="std.js"></script>
+</body>
+</html>

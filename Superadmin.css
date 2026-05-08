@@ -1,0 +1,412 @@
+/* ==========================================
+   SUPERADMIN LINK BUTTON STYLES
+   ========================================== */
+
+.superadmin-link-container {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 1000;
+}
+
+.superadmin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #3A66FF 0%, #536DFF 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(58, 102, 255, 0.3);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.superadmin-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(58, 102, 255, 0.4);
+    background: linear-gradient(135deg, #2F55D6 0%, #4A5FE7 100%);
+    color: white;
+    text-decoration: none;
+}
+
+.superadmin-link:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(58, 102, 255, 0.3);
+}
+
+.superadmin-link .material-icons {
+    font-size: 1.2rem;
+}
+
+/* Responsive design for SuperAdmin button */
+@media (max-width: 768px) {
+    .superadmin-link-container {
+        top: 1rem;
+        left: 1rem;
+    }
+    
+    .superadmin-link {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.8rem;
+    }
+    
+    .superadmin-link .material-icons {
+        font-size: 1rem;
+    }
+}
+
+/* Login page hyperlink styles */
+.login-links {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.forgot-password-link {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.forgot-password-link:hover {
+    color: #1e3a8a;
+    text-decoration: underline;
+}
+
+/* ==================== SUPER ADMIN LOGIN PAGE ==================== */
+#superAdminLoginPage {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+}
+
+.super-admin-login-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #f5f5f5;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.super-admin-left {
+    flex: 1;
+    max-width: 450px;
+    min-height: 600px;
+    background: linear-gradient(135deg, #5b73e8 0%, #6c5ce7 100%);
+    border-radius: 20px 0 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.super-admin-left::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+}
+
+.admin-welcome-section {
+    text-align: center;
+    max-width: 350px;
+    position: relative;
+    z-index: 1;
+}
+
+.admin-avatar {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.admin-avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.admin-badge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 30px;
+    height: 30px;
+    background: #00d4aa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    border: 3px solid white;
+}
+
+.admin-welcome-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.admin-welcome-section p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.secure-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.super-admin-right {
+    flex: 1;
+    max-width: 450px;
+    min-height: 600px;
+    background: white;
+    border-radius: 0 20px 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 50px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.admin-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.admin-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #5b73e8, #6c5ce7);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 20px rgba(91, 115, 232, 0.3);
+}
+
+.admin-icon .material-icons {
+    color: white;
+    font-size: 30px;
+}
+
+.admin-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #5b73e8;
+    margin-bottom: 5px;
+}
+
+.admin-header p {
+    color: #8b9dc3;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.admin-form .form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.admin-form .form-group .material-icons {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b9dc3;
+    font-size: 20px;
+}
+
+.admin-form .form-group input {
+    width: 100%;
+    padding: 15px 15px 15px 50px;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+    background: #f8f9fb;
+    box-sizing: border-box;
+}
+
+.admin-form .form-group input:focus {
+    outline: none;
+    border-color: #5b73e8;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(91, 115, 232, 0.1);
+}
+
+.password-toggle {
+    position: absolute !important;
+    right: 15px !important;
+    left: auto !important;
+    cursor: pointer;
+    color: #8b9dc3 !important;
+}
+
+.password-toggle:hover {
+    color: #5b73e8 !important;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    accent-color: #5b73e8;
+}
+
+.forgot-link {
+    color: #5b73e8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.admin-login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #5b73e8, #6c5ce7);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(91, 115, 232, 0.3);
+}
+
+.admin-login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(91, 115, 232, 0.4);
+}
+
+.admin-footer {
+    text-align: center;
+}
+
+.admin-footer p {
+    font-size: 12px;
+    color: #8b9dc3;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .super-admin-login-container {
+        flex-direction: column;
+        padding: 20px 10px;
+        min-height: 100vh;
+    }
+    
+    .super-admin-left,
+    .super-admin-right {
+        max-width: 100%;
+        min-height: auto;
+        border-radius: 20px;
+        margin-bottom: 10px;
+    }
+    
+    .super-admin-left {
+        padding: 40px 30px;
+        min-height: 300px;
+    }
+    
+    .super-admin-right {
+        padding: 40px 30px;
+        min-height: 400px;
+    }
+}
+/* ==========================================
+   ADMIN BACK BUTTON STYLES
+   ========================================== */
+
+.admin-back-btn {
+    width: 100%;
+    padding: 12px 24px;
+    margin-top: 10px;
+    background: transparent;
+    color: #6B7280;
+    border: 2px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.admin-back-btn:hover {
+    background: #F9FAFB;
+    border-color: #D1D5DB;
+    color: #374151;
+    transform: translateY(-1px);
+}
+
+.admin-back-btn:active {
+    transform: translateY(0);
+    background: #F3F4F6;
+}
